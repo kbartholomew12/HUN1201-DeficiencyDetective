@@ -7,42 +7,45 @@
   <title>Deficiency Detective</title>
   <style>
     :root {
-      --ink: #24312f;
-      --muted: #5c6966;
-      --cream: #fffdf7;
-      --paper: #ffffff;
-      --sand: #f3ead8;
-      --gold: #b87917;
-      --gold-dark: #7b4d08;
-      --teal: #1f6866;
-      --teal-dark: #134846;
-      --sage: #dce8dc;
-      --rust: #9b3f2b;
-      --danger-bg: #fff0ec;
-      --line: #d5d9d5;
+      --ink: #1f241f;
+      --paper: #f6f5ef;
+      --paper-deep: #efeee6;
+      --card: #fbfaf5;
+      --olive: #6f7767;
+      --olive-dark: #4f574d;
+      --olive-soft: #d6d7cb;
+      --teal: #2a7b7a;
+      --teal-dark: #1e6362;
+      --rust: #9c5e4d;
+      --line: rgba(111, 119, 103, 0.35);
       --focus: #145fa8;
-      --shadow: 0 12px 30px rgba(27, 43, 40, 0.10);
-      --radius: 18px;
+      --shadow: 0 12px 28px rgba(38, 42, 36, 0.08);
+      --radius: 12px;
+      --mono: "Courier New", Courier, ui-monospace, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 15% 5%, rgba(220, 232, 220, 0.8), transparent 28rem),
-        linear-gradient(180deg, #f8f3e7 0%, #f4efe4 45%, #efe9dc 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
+        repeating-linear-gradient(
+          to bottom,
+          #e9e8de 0,
+          #e9e8de 44px,
+          rgba(111, 119, 103, 0.28) 44px,
+          rgba(111, 119, 103, 0.28) 45px
+        );
+      font-family: var(--sans);
+      line-height: 1.58;
     }
 
     button, input, select, textarea { font: inherit; }
-
     button { cursor: pointer; }
-
     a { color: var(--teal-dark); }
 
     .skip-link {
@@ -56,7 +59,6 @@
       border: 3px solid var(--focus);
       border-radius: .5rem;
     }
-
     .skip-link:focus { top: 1rem; }
 
     .app-shell {
@@ -67,100 +69,100 @@
 
     .hero {
       position: relative;
-      overflow: hidden;
-      color: #fff;
-      background: linear-gradient(125deg, var(--teal-dark), var(--teal) 66%, #2b7f78);
-      border-radius: 0 0 28px 28px;
-      padding: clamp(1.6rem, 4vw, 3.3rem);
-      box-shadow: var(--shadow);
+      color: var(--ink);
+      background: transparent;
+      border-radius: 0;
+      padding: 1rem 0 .4rem;
+      box-shadow: none;
+      border-bottom: 3px solid #232623;
     }
 
+    .hero::before,
     .hero::after {
       content: "";
+      display: block;
       position: absolute;
-      right: -4rem;
-      top: -5rem;
-      width: 19rem;
-      height: 19rem;
-      border: 2rem solid rgba(255,255,255,.08);
-      border-radius: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(35, 38, 35, 0.42);
     }
+
+    .hero::before { top: 0; }
+    .hero::after { bottom: 14px; }
 
     .eyebrow {
-      margin: 0 0 .25rem;
-      font-weight: 800;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: #ffe5a8;
-      font-size: .82rem;
+      margin: .35rem 0 .7rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #55605a;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 500;
     }
 
-    h1, h2, h3 { line-height: 1.2; }
+    h1, h2, h3 { line-height: 1.16; }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 6vw, 4rem);
-      letter-spacing: -.035em;
+      font-family: var(--mono);
+      font-size: clamp(2rem, 5.2vw, 3.35rem);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      font-weight: 800;
     }
 
-    .hero p {
-      max-width: 60rem;
+    h1 span { color: var(--teal); }
+
+    .file-status {
       margin: .85rem 0 0;
-      font-size: clamp(1rem, 2.2vw, 1.18rem);
-    }
-
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .65rem;
-      margin: 1rem 0;
-    }
-
-    .status-chip {
-      background: rgba(255,255,255,.14);
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 999px;
-      padding: .55rem .75rem;
-      text-align: center;
-      font-size: .9rem;
-      font-weight: 750;
+      padding-top: .8rem;
+      font-family: var(--mono);
+      font-size: .95rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #53594f;
     }
 
     .card {
-      background: var(--paper);
-      border: 1px solid rgba(36,49,47,.11);
+      background: rgba(251, 250, 245, 0.96);
+      border: 1px solid rgba(111, 119, 103, 0.36);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: clamp(1.1rem, 3vw, 2rem);
+      padding: clamp(1rem, 2.5vw, 1.4rem);
       margin-top: 1rem;
+      backdrop-filter: blur(1px);
     }
 
     .start-card {
-      width: min(760px, 100%);
-      margin: 1.2rem auto 0;
+      width: min(780px, 100%);
+      margin: 1.35rem auto 0;
+      border-top: 6px solid var(--teal);
     }
 
     .step-label {
       display: inline-flex;
       align-items: center;
-      gap: .45rem;
-      color: var(--teal-dark);
-      font-weight: 850;
-      font-size: .88rem;
-      letter-spacing: .04em;
+      gap: .4rem;
+      color: var(--olive-dark);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: .86rem;
+      letter-spacing: .06em;
       text-transform: uppercase;
     }
 
     .step-label::before {
       content: "";
-      width: .8rem;
-      height: .8rem;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 .25rem #f6e4be;
+      width: .75rem;
+      height: .75rem;
+      border-radius: 0;
+      background: var(--teal);
+      box-shadow: none;
     }
 
-    .muted { color: var(--muted); }
+    .muted { color: #5c645b; }
 
     .field {
       display: grid;
@@ -168,14 +170,17 @@
       margin-top: 1rem;
     }
 
-    label, legend { font-weight: 800; }
+    label, legend {
+      font-weight: 800;
+      color: var(--olive-dark);
+    }
 
     input[type="text"], select, textarea {
       width: 100%;
       color: var(--ink);
-      background: #fff;
-      border: 2px solid #aeb9b6;
-      border-radius: 10px;
+      background: #fffef9;
+      border: 1.8px solid #aab0a1;
+      border-radius: 8px;
       padding: .78rem .85rem;
     }
 
@@ -197,10 +202,10 @@
     }
 
     .btn {
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: .72rem 1rem;
-      font-weight: 850;
+      border: 1.8px solid transparent;
+      border-radius: 8px;
+      padding: .7rem .98rem;
+      font-weight: 800;
       transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
     }
 
@@ -209,30 +214,30 @@
     .btn-primary {
       background: var(--teal-dark);
       color: #fff;
-      box-shadow: 0 5px 14px rgba(19,72,70,.2);
+      box-shadow: 0 5px 14px rgba(30, 99, 98, 0.16);
     }
 
-    .btn-primary:hover { background: #0d3b39; }
+    .btn-primary:hover { background: #195250; }
 
     .btn-secondary {
-      background: #fff;
-      color: var(--teal-dark);
-      border-color: var(--teal-dark);
+      background: #fffef9;
+      color: var(--olive-dark);
+      border-color: #98a08f;
     }
 
     .btn-warm {
-      background: var(--gold-dark);
+      background: #7f8675;
       color: #fff;
     }
 
     .btn-danger {
-      background: #fff;
+      background: #fffaf8;
       color: var(--rust);
       border-color: var(--rust);
     }
 
     .btn[disabled] {
-      opacity: .5;
+      opacity: .55;
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
@@ -242,41 +247,63 @@
 
     .case-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(260px, .75fr);
+      grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr);
       gap: 1rem;
       align-items: start;
     }
 
     .patient-card {
-      border-left: .45rem solid var(--gold);
-      background: linear-gradient(135deg, #fff, #fffaf0);
+      border-left: 0;
+      border-top: 1px solid rgba(111, 119, 103, 0.36);
+      position: relative;
+      background: rgba(250, 249, 243, 0.98);
+    }
+
+    .patient-card::after {
+      content: "EVIDENCE FILE";
+      position: absolute;
+      right: 1.15rem;
+      top: 1rem;
+      font-family: var(--mono);
+      font-size: .86rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: var(--rust);
+      border: 2px solid rgba(156, 94, 77, 0.65);
+      padding: .26rem .58rem;
+      transform: rotate(6deg);
+      opacity: .9;
+      background: rgba(255, 248, 245, 0.82);
     }
 
     .patient-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: .5rem;
-      margin: .7rem 0;
+      gap: .45rem;
+      margin: .8rem 0;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       border-radius: 999px;
-      padding: .35rem .65rem;
-      background: var(--sand);
-      border: 1px solid #ddcba7;
-      font-size: .9rem;
+      padding: .28rem .64rem;
+      background: #eef0e8;
+      border: 1px solid #c7ccbf;
+      font-size: .86rem;
       font-weight: 750;
+      color: #485046;
+      font-family: var(--mono);
     }
 
     blockquote {
       margin: 1rem 0 0;
       padding: 1rem 1.1rem;
-      border-left: .32rem solid var(--teal);
-      background: #edf7f5;
-      border-radius: 0 12px 12px 0;
-      font-size: 1.06rem;
+      border-left: .28rem solid var(--teal);
+      background: #f1f1ea;
+      border-radius: 0 10px 10px 0;
+      font-family: var(--serif);
+      font-size: 1.05rem;
     }
 
     .progress-card h2 { margin-top: 0; }
@@ -291,7 +318,7 @@
 
     .progress-item {
       display: grid;
-      grid-template-columns: 1.35rem 1fr;
+      grid-template-columns: 1.4rem 1fr;
       gap: .6rem;
       align-items: start;
     }
@@ -299,14 +326,15 @@
     .progress-icon {
       display: grid;
       place-items: center;
-      width: 1.3rem;
-      height: 1.3rem;
+      width: 1.32rem;
+      height: 1.32rem;
       margin-top: .14rem;
       border-radius: 50%;
-      background: #e5e9e7;
+      background: #e5e8e1;
       color: #4d5b57;
       font-size: .8rem;
       font-weight: 900;
+      font-family: var(--mono);
     }
 
     .progress-item.done .progress-icon {
@@ -315,8 +343,8 @@
     }
 
     .meter {
-      height: .65rem;
-      background: #e3e7e5;
+      height: .58rem;
+      background: #e3e6df;
       border-radius: 999px;
       overflow: hidden;
       margin: .9rem 0 .35rem;
@@ -326,7 +354,7 @@
       display: block;
       width: 0;
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), #dda23f);
+      background: linear-gradient(90deg, var(--teal-dark), #6d8e8c);
       transition: width .25s ease;
     }
 
@@ -343,74 +371,81 @@
     }
 
     .chat-head {
-      padding: 1.15rem 1.3rem;
-      background: var(--teal-dark);
-      color: #fff;
+      padding: 1.05rem 1.25rem;
+      background: #efeee6;
+      border-bottom: 1px solid rgba(111, 119, 103, 0.36);
+      color: var(--ink);
     }
 
-    .chat-head h2 { margin: 0; }
+    .chat-head h2 {
+      margin: .15rem 0 0;
+      font-family: var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+    }
 
     .transcript {
       min-height: 23rem;
       max-height: 38rem;
       overflow-y: auto;
       padding: 1rem;
-      background: #f8f6ef;
+      background: rgba(246, 245, 239, 0.78);
       border-bottom: 1px solid var(--line);
     }
 
     .message {
-      width: min(86%, 44rem);
+      width: min(88%, 44rem);
       margin: 0 0 .9rem;
-      padding: .8rem .95rem;
-      border-radius: 14px;
-      box-shadow: 0 3px 10px rgba(30,45,42,.07);
+      padding: .82rem .95rem;
+      border-radius: 12px;
+      box-shadow: none;
+      border: 1px solid rgba(111, 119, 103, 0.24);
     }
 
     .message p { margin: .25rem 0 0; }
 
     .message-user {
       margin-left: auto;
-      background: #dceeea;
+      background: #e8efed;
       border-bottom-right-radius: 4px;
     }
 
     .message-patient {
-      background: #fff;
-      border: 1px solid #e0e4e1;
+      background: #fffef9;
       border-bottom-left-radius: 4px;
     }
 
     .message-system {
       width: 100%;
-      background: #fff5d8;
-      border: 1px solid #efd188;
-      box-shadow: none;
+      background: #f5f3e7;
+      border: 1px solid #d9d0a9;
       font-size: .92rem;
     }
 
     .message-label {
       font-weight: 900;
-      color: var(--teal-dark);
-      font-size: .82rem;
+      color: var(--olive-dark);
+      font-size: .8rem;
       text-transform: uppercase;
-      letter-spacing: .03em;
+      letter-spacing: .06em;
+      font-family: var(--mono);
     }
 
     .quality {
       display: inline-flex;
       margin-top: .55rem;
       border-radius: 999px;
-      padding: .2rem .5rem;
+      padding: .18rem .48rem;
       background: #edf0ee;
       color: #46524f;
-      font-size: .78rem;
+      font-size: .76rem;
       font-weight: 800;
     }
 
     .ask-box {
       padding: 1rem;
-      background: #fff;
+      background: #fbfaf5;
     }
 
     .ask-controls {
@@ -431,8 +466,8 @@
 
     details {
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
+      border-radius: 10px;
+      background: #fbfaf5;
       overflow: hidden;
     }
 
@@ -442,7 +477,11 @@
       cursor: pointer;
       font-weight: 850;
       padding: .8rem .9rem;
-      background: #f4f1e8;
+      background: #efeee6;
+      font-family: var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: .92rem;
     }
 
     details > div { padding: .85rem .95rem; }
@@ -455,25 +494,25 @@
     .guide-list li + li { margin-top: .35rem; }
 
     .alert {
-      border-radius: 12px;
+      border-radius: 10px;
       padding: .85rem 1rem;
       border: 1px solid;
       margin-top: 1rem;
     }
 
     .alert-info {
-      background: #edf7f5;
-      border-color: #9bc7c2;
+      background: #edf4f3;
+      border-color: #a4bcb9;
     }
 
     .alert-success {
-      background: #eaf5e9;
-      border-color: #9dc49a;
+      background: #eef5ed;
+      border-color: #a6c0a3;
     }
 
     .alert-error {
-      background: var(--danger-bg);
-      border-color: #d79c8f;
+      background: #fff4ef;
+      border-color: #d4a08f;
     }
 
     .diagnosis-box {
@@ -500,23 +539,26 @@
 
     .counter {
       justify-self: end;
-      color: var(--muted);
+      color: #697268;
       font-size: .82rem;
+      font-family: var(--mono);
     }
 
     .report-box {
       min-height: 28rem;
       white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-family: var(--mono);
       font-size: .88rem;
     }
 
     .footer-note {
       width: min(880px, 100%);
       margin: 1.5rem auto 0;
-      color: #46514e;
+      color: #566056;
       font-size: .88rem;
       text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
     }
 
     .save-status {
@@ -526,7 +568,7 @@
       bottom: 1rem;
       border-radius: 999px;
       padding: .55rem .8rem;
-      background: rgba(19,72,70,.94);
+      background: rgba(30, 99, 98, .95);
       color: #fff;
       box-shadow: var(--shadow);
       font-size: .82rem;
@@ -554,16 +596,16 @@
     @media (max-width: 850px) {
       .case-grid, .interview-layout { grid-template-columns: 1fr; }
       .question-guide { position: static; }
-      .status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 620px) {
       .app-shell { width: min(100% - 1rem, 1120px); }
-      .hero { padding: 1.4rem 1rem; }
+      .hero { padding: .8rem 0 .25rem; }
       .card { padding: 1rem; }
       .analysis-grid, .diagnosis-box, .ask-controls { grid-template-columns: 1fr; }
-      .status-strip { grid-template-columns: 1fr 1fr; }
       .message { width: 94%; }
+      h1 { letter-spacing: .11em; }
+      .patient-card::after { position: static; display: inline-block; margin-top: .35rem; transform: rotate(0deg); }
     }
 
     @media print {
@@ -587,15 +629,9 @@
 
   <header class="hero">
     <div class="app-shell">
-      <p class="eyebrow">HUN1201 Micronutrient Investigation</p>
-      <h1>Deficiency Detective</h1>
-      <p>Interview a simulated patient, identify the vitamin or mineral deficiency, and build a food-first response using evidence from Modules 6 and 7.</p>
-      <div class="status-strip" aria-label="Activity features">
-        <span class="status-chip">No account</span>
-        <span class="status-chip">No AI service</span>
-        <span class="status-chip">Saved locally</span>
-        <span class="status-chip">12 possible cases</span>
-      </div>
+      <p class="eyebrow">Your case investigation tool for the HUN1201 Deficiency Detective discussion</p>
+      <h1>Deficiency <span>Detective</span> — Case File</h1>
+      <p class="file-status">File status: Open</p>
     </div>
   </header>
 
@@ -671,7 +707,7 @@
             <div class="ask-controls">
               <div class="field" style="margin-top:0">
                 <label for="questionInput">Ask one question</label>
-                <textarea id="questionInput" maxlength="260" placeholder="Example: What foods do you usually eat in a day?" required></textarea>
+                <textarea id="questionInput" maxlength="260" placeholder="Example: What foods and drinks do you usually have in a day?" required></textarea>
                 <span id="questionCount" class="counter">0/260</span>
               </div>
               <button class="btn btn-primary" type="submit">Ask</button>
@@ -682,7 +718,7 @@
         <aside class="question-guide" aria-label="Interview support">
           <div class="card">
             <h2 style="margin-top:0">Detective notebook</h2>
-            <p class="small">The patient answers only what you ask. Repeating the same topic will not advance your investigation.</p>
+            <p class="small">The patient answers only what you ask. The patient will not confirm a named vitamin, mineral, or diagnosis. Repeating the same topic will not advance your investigation.</p>
 
             <details>
               <summary>Evidence categories</summary>
@@ -703,8 +739,8 @@
               <summary>What makes a strong question?</summary>
               <div>
                 <p class="small">A strong question targets one useful area and can help confirm or rule out more than one nutrient.</p>
-                <p class="small"><strong>Stronger:</strong> “Do you eat fish, eggs, dairy, or fortified foods?”</p>
-                <p class="small"><strong>Weaker:</strong> “Is it vitamin D?”</p>
+                <p class="small"><strong>More useful:</strong> “What kinds of fish, eggs, dairy foods, or fortified products do you eat?”</p>
+                <p class="small"><strong>Redirected:</strong> Questions that name a vitamin, mineral, or deficiency.</p>
               </div>
             </details>
 
@@ -812,7 +848,7 @@
       </section>
     </div>
 
-    <p class="footer-note">Built as a closed, account-free simulation. Patient responses are limited to the evidence programmed into each case.</p>
+    <p class="footer-note">Built as a structured case-file simulation for HUN1201. Patient responses remain limited to programmed case evidence and do not confirm named nutrients before diagnosis.</p>
   </main>
 
   <div id="saveStatus" class="save-status" role="status">Saved in this browser</div>
@@ -820,8 +856,8 @@
   <script>
     "use strict";
 
-    const APP_VERSION = 1;
-    const STORAGE_KEY = "deficiencyDetective_v1";
+    const APP_VERSION = 2;
+    const STORAGE_KEY = "deficiencyDetective_v2";
 
     const CASES = [
       {
@@ -866,14 +902,14 @@
         id: "V-D",
         nutrient: "Vitamin D",
         patient: { name: "Morgan", age: 67 },
-        opening: "A recent scan showed that my bones are softer and weaker than expected.",
+        opening: "I have had an ongoing ache, and my clinician is concerned about my bone strength.",
         topics: [
           T("general-symptoms", "Current symptoms", "symptoms", "high",
             ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
-            "I have a dull ache in my bones, and my clinician used the term osteomalacia."),
+            "I have a dull ache, and a scan showed that my bones are not as strong as expected."),
           T("bones", "Bone symptoms", "symptoms", "high",
             ["bone", "bones", "fracture", "osteomalacia", "weak bones", "pain", "ache"],
-            "I have a dull ache in my bones, and my clinician used the term osteomalacia."),
+            "I have a dull ache, and a scan showed that my bones are not as strong as expected."),
           T("sun", "Sun exposure", "lifestyle", "high",
             ["sun", "sunlight", "outside", "outdoors", "uv", "winter", "indoors", "sunscreen"],
             "I spend most of the day indoors and live where winters are long."),
@@ -980,14 +1016,14 @@
         id: "V-F",
         nutrient: "Folate",
         patient: { name: "Riley", age: 28 },
-        opening: "I have been exhausted, short of breath, and unable to concentrate. My blood test showed unusually large red blood cells.",
+        opening: "I have been exhausted, short of breath, and unable to concentrate.",
         topics: [
           T("general-symptoms", "Current symptoms", "symptoms", "high",
             ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
             "I feel weak, get headaches, become short of breath easily, and cannot concentrate well."),
           T("anemia", "Anemia symptoms", "symptoms", "high",
             ["anemia", "red blood", "blood cells", "fatigue", "tired", "weak", "short of breath", "headache", "concentrate"],
-            "My clinician described macrocytic anemia with large, immature red blood cells."),
+            "My clinician said I have anemia and that my red blood cells were larger than expected."),
           T("neurological", "Neurological symptoms", "ruleout", "high",
             ["numb", "tingling", "balance", "memory", "nerve", "neurological"],
             "I do not have tingling, numbness, or balance problems."),
@@ -1028,7 +1064,7 @@
             "My hands and feet tingle, I sometimes feel unsteady, and my memory is not as sharp."),
           T("anemia", "Anemia and blood cells", "symptoms", "high",
             ["anemia", "red blood", "blood cells", "fatigue", "tired", "macrocytic", "large cells"],
-            "My clinician said I have large, immature red blood cells."),
+            "My clinician said I have anemia and that my red blood cells were larger than expected."),
           T("usual-diet", "Usual diet", "diet", "high",
             ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
             "I regularly eat fish, eggs, dairy, and poultry. I also eat greens, beans, oranges, and fortified cereal."),
@@ -1040,7 +1076,7 @@
             "I had bariatric stomach surgery several years ago."),
           T("intrinsic-factor", "Intrinsic factor and absorption", "absorption", "high",
             ["intrinsic factor", "absorb b12", "absorption", "pernicious", "stomach acid", "low acid"],
-            "My clinician said my stomach may not make enough intrinsic factor."),
+            "My clinician said my stomach may not make enough of a protein needed to absorb certain nutrients."),
           T("folate-foods", "Folate-rich foods", "ruleout", "useful",
             ["leafy", "greens", "beans", "lentils", "avocado", "orange", "folate", "fortified cereal"],
             "I eat greens, beans, oranges, and fortified cereal regularly."),
@@ -1148,7 +1184,7 @@
             "My appetite has decreased, and I sometimes feel nauseated."),
           T("crohns", "Digestive condition", "absorption", "high",
             ["crohn", "celiac", "digestive condition", "malabsorption", "absorb", "intestine", "diarrhea"],
-            "I have Crohn's disease."),
+            "I have a chronic inflammatory condition that affects my digestive tract."),
           T("usual-diet", "Usual diet", "diet", "high",
             ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
             "I eat very few leafy greens, beans, nuts, seeds, or whole grains."),
@@ -1236,7 +1272,7 @@
             "Most of my meals are unleavened whole grains and beans."),
           T("celiac", "Malabsorption", "absorption", "high",
             ["celiac", "cystic fibrosis", "malabsorption", "absorb", "digestive condition", "diarrhea"],
-            "I have celiac disease."),
+            "I have a condition that damages my small intestine when I eat gluten."),
           T("age", "Age-related risk", "risk", "useful",
             ["age", "older", "elderly", "how old"],
             "I am 72 years old.")
@@ -1246,14 +1282,14 @@
         id: "M-I",
         nutrient: "Iodine",
         patient: { name: "Quinn", age: 35 },
-        opening: "I have developed a visible swelling in the lower part of my neck.",
+        opening: "I have noticed a visible swelling low on the front of my neck.",
         topics: [
           T("general-symptoms", "Current symptoms", "symptoms", "high",
             ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
             "My thyroid gland is enlarged, and I feel more sluggish than I used to."),
           T("neck-thyroid", "Neck and thyroid", "symptoms", "high",
             ["neck", "swelling", "thyroid", "goiter", "gland", "lump"],
-            "My clinician said my thyroid gland is enlarged."),
+            "My clinician said the gland in the front of my neck is enlarged."),
           T("energy-metabolism", "Energy and metabolism", "symptoms", "useful",
             ["energy", "tired", "fatigue", "sluggish", "metabolism", "growth"],
             "I feel sluggish and seem to have less energy than before."),
@@ -1292,6 +1328,110 @@
       "Folate", "Vitamin B12", "Vitamin C",
       "Calcium", "Magnesium", "Potassium", "Iron", "Zinc",
       "Iodine", "Selenium", "Chromium", "Fluoride"
+    ];
+
+    const NUTRIENT_NAME_TERMS = [
+      ...DIAGNOSES,
+      "vitamin b1", "vitamin b2", "vitamin b3", "vitamin b5", "vitamin b7", "vitamin b9",
+      "b1", "b2", "b3", "b5", "b6", "b7", "b9", "b12",
+      "cobalamin", "pyridoxine", "retinol", "beta carotene"
+    ].map(value => value.toLowerCase());
+
+    const DIAGNOSIS_TERMS = [
+      "deficiency", "deficient", "diagnosis", "diagnose",
+      "scurvy", "pellagra", "beriberi", "beri beri", "rickets",
+      "osteomalacia", "goiter", "xerophthalmia", "pernicious anemia"
+    ].map(value => value.toLowerCase());
+
+    const PHRASE_ALIASES = [
+      [/\bthrow(?:ing)? up\b/g, "vomit"],
+      [/\bpuk(?:e|ing)\b/g, "vomit"],
+      [/\bwater pill(?:s)?\b/g, "diuretic"],
+      [/\bplant[- ]based milk\b/g, "plant beverage"],
+      [/\bnon dairy milk\b/g, "plant beverage"],
+      [/\bacid reducer(?:s)?\b/g, "antacid"],
+      [/\bheart burn\b/g, "heartburn"],
+      [/\bblack and blue\b/g, "bruise"],
+      [/\bshortness of breath\b/g, "short of breath"],
+      [/\blight headed\b/g, "lightheaded"],
+      [/\bfeel(?:ing)? faint\b/g, "dizzy"],
+      [/\bfood allergy(?:ies)?\b/g, "allergy"],
+      [/\bvitamin pill(?:s)?\b/g, "supplement"]
+    ];
+
+    const WORD_ALIASES = {
+      meds: "medication",
+      med: "medication",
+      medicines: "medication",
+      medications: "medication",
+      pills: "medication",
+      veggies: "vegetable",
+      veg: "vegetable",
+      fruits: "fruit",
+      vegetables: "vegetable",
+      foods: "food",
+      meals: "meal",
+      snacks: "snack",
+      drinks: "drink",
+      dairyfoods: "dairy",
+      tummy: "stomach",
+      gut: "intestine",
+      bowels: "bowel",
+      pooping: "stool",
+      poop: "stool",
+      pee: "urination",
+      peeing: "urination",
+      tiredness: "fatigue",
+      exhausted: "fatigue",
+      exhaustion: "fatigue",
+      bruises: "bruise",
+      bruising: "bruise",
+      bleeding: "bleed",
+      cramps: "cramp",
+      tingles: "tingling",
+      infections: "infection",
+      wounds: "wound",
+      healing: "heal",
+      fortified: "fortify",
+      fortification: "fortify",
+      supplements: "supplement",
+      outdoors: "outside",
+      indoors: "inside"
+    };
+
+    const COMMON_QUESTION_RULES = [
+      {
+        terms: ["how long", "when did this start", "when did it begin", "timeline", "first notice"],
+        answer: "I first noticed the change a few months ago, and it has gradually become more noticeable."
+      },
+      {
+        terms: ["family history", "run in your family", "relative", "parents have", "siblings have"],
+        answer: "I do not know of a close relative with the same pattern of symptoms."
+      },
+      {
+        terms: ["allergy", "food intolerance", "allergic"],
+        answer: "I do not have a diagnosed food allergy that explains my eating pattern."
+      },
+      {
+        terms: ["weight change", "lost weight", "gained weight", "weight loss", "weight gain"],
+        answer: "I have not had a major unplanned weight change."
+      },
+      {
+        terms: ["water", "hydration", "thirst", "how much fluid"],
+        answer: "My fluid intake has not changed, and unusual thirst is not one of my concerns."
+      },
+      {
+        terms: ["doctor", "clinician", "blood test", "lab work", "laboratory", "medical test"],
+        answer: "I have been evaluated, but I do not know which nutrient is involved. I was asked to review my symptoms, eating pattern, and possible absorption risks."
+      },
+      {
+        terms: ["work", "job", "occupation"],
+        answer: "My work does not seem directly connected to the symptoms I have noticed."
+      },
+      {
+        terms: ["sleep", "hours of sleep", "sleeping"],
+        answer: "My sleep routine has not changed enough to explain what I am experiencing."
+      }
     ];
 
     const GROUP_LABELS = {
@@ -1337,6 +1477,7 @@
         diagnosisCorrect: false,
         needsNewClue: false,
         selectedDiagnosis: "",
+        redirectedQuestions: 0,
         analysis: {
           supportingClues: "",
           alternateNutrient: "",
@@ -1471,41 +1612,57 @@
       const question = input.value.trim();
       if (!question) return;
 
-      const match = matchQuestion(question);
-      const previouslyAsked = match.topic && state.askedTopics.includes(match.topic.id);
-
       state.transcript.push({
         role: "user",
         text: question,
         timestamp: new Date().toISOString()
       });
 
-      let patientAnswer;
-      let qualityLabel;
+      const analysis = analyzeQuestion(question);
+      let patientAnswer = "";
+      let statusLabel = "";
+      let topicIds = [];
+      let topicLabels = [];
 
-      if (match.topic) {
-        patientAnswer = match.topic.answer;
-        if (!previouslyAsked) {
-          state.askedTopics.push(match.topic.id);
-          if (state.needsNewClue) state.needsNewClue = false;
+      if (analysis.type === "redirect") {
+        patientAnswer = "I do not know which nutrient is involved, and I do not track foods by nutrient names. Please ask about specific foods, symptoms, habits, medications, or health history.";
+        statusLabel = "Diagnosis question redirected";
+        state.redirectedQuestions = (state.redirectedQuestions || 0) + 1;
+      } else if (analysis.type === "topics") {
+        const freshTopics = analysis.topics.filter(topic => !state.askedTopics.includes(topic.id));
+        const repeatedTopics = analysis.topics.filter(topic => state.askedTopics.includes(topic.id));
+
+        freshTopics.forEach(topic => state.askedTopics.push(topic.id));
+        if (freshTopics.length && state.needsNewClue) state.needsNewClue = false;
+
+        patientAnswer = combineTopicAnswers(analysis.topics);
+        topicIds = analysis.topics.map(topic => topic.id);
+        topicLabels = analysis.topics.map(topic => topic.label);
+
+        if (freshTopics.length && repeatedTopics.length) {
+          statusLabel = "New and previously explored areas";
+        } else if (freshTopics.length) {
+          statusLabel = freshTopics.length > 1 ? "New interview areas recorded" : "New interview area recorded";
+        } else {
+          statusLabel = "Area already explored";
         }
-        qualityLabel = previouslyAsked
-          ? "Repeated topic"
-          : match.topic.quality === "high"
-            ? "High-value question"
-            : "Useful question";
+      } else if (analysis.type === "common") {
+        patientAnswer = analysis.answer;
+        statusLabel = "Background question answered";
       } else {
-        patientAnswer = "I’m not sure how that connects to what I have noticed. You could ask about my symptoms, usual foods, digestion or absorption, medications, health history, or lifestyle.";
-        qualityLabel = "Try a more focused question";
+        patientAnswer = "I’m not sure how that connects to what I have noticed. Try asking about a specific symptom, food or drink, digestive issue, medication, loss, health condition, or lifestyle habit.";
+        statusLabel = "Question needs more detail";
       }
 
       state.transcript.push({
         role: "patient",
         text: patientAnswer,
-        topicId: match.topic ? match.topic.id : null,
-        topicLabel: match.topic ? match.topic.label : null,
-        quality: qualityLabel,
-        repeated: previouslyAsked,
+        topicId: topicIds[0] || null,
+        topicIds,
+        topicLabel: topicLabels[0] || null,
+        topicLabels,
+        quality: statusLabel,
+        repeated: statusLabel === "Area already explored",
         timestamp: new Date().toISOString()
       });
 
@@ -1518,58 +1675,251 @@
       input.focus();
     }
 
-    function matchQuestion(question) {
-      const q = normalize(question);
-      let best = null;
+    function analyzeQuestion(question) {
+      if (isAnswerFishing(question)) {
+        return { type: "redirect" };
+      }
+
+      const topicMatches = scoreTopicMatches(question);
+      if (topicMatches.length) {
+        const selected = [topicMatches[0].topic];
+        const compound = looksCompound(question);
+        const second = topicMatches[1];
+
+        if (
+          compound &&
+          second &&
+          second.score >= 4 &&
+          second.score >= topicMatches[0].score * 0.52 &&
+          second.topic.id !== selected[0].id
+        ) {
+          selected.push(second.topic);
+        }
+
+        return { type: "topics", topics: selected };
+      }
+
+      const common = matchCommonQuestion(question);
+      if (common) {
+        return { type: "common", answer: common.answer };
+      }
+
+      const broadTopic = matchBroadEvidenceGroup(question);
+      if (broadTopic) {
+        return { type: "topics", topics: [broadTopic] };
+      }
+
+      return { type: "unknown" };
+    }
+
+    function scoreTopicMatches(question) {
+      const basicQuestion = normalizeBasic(question);
+      const questionTokens = canonicalTokens(question);
+      const results = [];
 
       currentCase.topics.forEach((topic, index) => {
         let score = 0;
+        let strongestTerm = 0;
+
         topic.terms.forEach(term => {
-          const normalizedTerm = normalize(term);
-          if (!normalizedTerm) return;
-          if (q.includes(normalizedTerm)) {
-            const words = normalizedTerm.split(" ").length;
-            score += words > 1 ? 5 + words : 2;
+          const basicTerm = normalizeBasic(term);
+          const termTokens = canonicalTokens(term);
+          if (!basicTerm || !termTokens.length) return;
+
+          let termScore = 0;
+
+          if (basicQuestion.includes(basicTerm)) {
+            termScore = 9 + termTokens.length * 2;
+          } else {
+            const matched = termTokens.filter(termToken =>
+              questionTokens.some(questionToken => tokensSimilar(termToken, questionToken))
+            ).length;
+
+            if (matched === termTokens.length) {
+              termScore = 4 + termTokens.length * 2;
+            } else if (matched > 0 && matched / termTokens.length >= 0.67) {
+              termScore = 1.5 + matched;
+            }
           }
+
+          strongestTerm = Math.max(strongestTerm, termScore);
         });
 
-        if (score > 0) {
-          const unaskedBonus = state.askedTopics.includes(topic.id) ? 0 : 0.35;
-          const specificity = topic.terms.reduce((max, term) => Math.max(max, normalize(term).split(" ").length), 1) * 0.03;
-          const total = score + unaskedBonus + specificity - index * 0.0001;
-          if (!best || total > best.score) best = { topic, score: total };
+        score += strongestTerm;
+
+        if (score >= 3.5) {
+          if (!state.askedTopics.includes(topic.id)) score += 0.3;
+          score -= index * 0.0001;
+          results.push({ topic, score });
         }
       });
 
-      if (best) return best;
+      return results.sort((a, b) => b.score - a.score);
+    }
 
+    function combineTopicAnswers(topics) {
+      const uniqueAnswers = [...new Set(topics.map(topic => topic.answer))];
+      if (uniqueAnswers.length === 1) return uniqueAnswers[0];
+      return `${uniqueAnswers[0]} ${uniqueAnswers.slice(1).map(answer => `Also, ${lowercaseFirst(answer)}`).join(" ")}`;
+    }
+
+    function lowercaseFirst(value) {
+      return value ? value.charAt(0).toLowerCase() + value.slice(1) : value;
+    }
+
+    function isAnswerFishing(question) {
+      const q = normalizeBasic(question);
+      const asksForAnswer =
+        /\b(?:what|which|tell|name|identify)\b.*\b(?:vitamin|mineral|nutrient|deficien|diagnos)\b/.test(q) ||
+        /\b(?:what|which)\b.*\b(?:condition|problem|answer)\b/.test(q);
+
+      const containsNutrient = NUTRIENT_NAME_TERMS.some(term =>
+        term.length > 2 && containsWholePhrase(q, term)
+      );
+
+      const containsNamedSyndrome = DIAGNOSIS_TERMS.some(term =>
+        containsWholePhrase(q, term)
+      );
+
+      return asksForAnswer || containsNutrient || containsNamedSyndrome;
+    }
+
+    function containsWholePhrase(text, phrase) {
+      const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(text);
+    }
+
+    function matchCommonQuestion(question) {
+      const q = normalizeBasic(question);
+      const qTokens = canonicalTokens(question);
+
+      for (const rule of COMMON_QUESTION_RULES) {
+        for (const term of rule.terms) {
+          const normalizedTerm = normalizeBasic(term);
+          if (q.includes(normalizedTerm)) return rule;
+
+          const termTokens = canonicalTokens(term);
+          if (
+            termTokens.length &&
+            termTokens.every(termToken =>
+              qTokens.some(questionToken => tokensSimilar(termToken, questionToken))
+            )
+          ) {
+            return rule;
+          }
+        }
+      }
+      return null;
+    }
+
+    function matchBroadEvidenceGroup(question) {
+      const qTokens = canonicalTokens(question);
       const broadMappings = [
-        { group: "symptoms", terms: ["symptom", "feel", "problem", "concern", "wrong", "changed"] },
-        { group: "diet", terms: ["eat", "food", "diet", "meal", "drink", "snack"] },
-        { group: "absorption", terms: ["digest", "absorb", "stomach", "intestine", "surgery"] },
-        { group: "medications", terms: ["medicine", "medication", "drug", "supplement"] },
-        { group: "lifestyle", terms: ["lifestyle", "exercise", "smoke", "alcohol", "sun"] }
+        { group: "symptoms", terms: ["symptom", "feel", "problem", "concern", "wrong", "change", "pain"] },
+        { group: "diet", terms: ["eat", "food", "diet", "meal", "drink", "snack", "avoid"] },
+        { group: "absorption", terms: ["digest", "absorb", "stomach", "intestine", "surgery", "diarrhea"] },
+        { group: "medications", terms: ["medicine", "medication", "drug", "supplement", "pill"] },
+        { group: "risk", terms: ["loss", "vomit", "bleed", "pregnant", "illness"] },
+        { group: "lifestyle", terms: ["lifestyle", "exercise", "smoke", "alcohol", "sun", "outside"] }
       ];
 
       for (const mapping of broadMappings) {
-        if (mapping.terms.some(term => q.includes(term))) {
-          const candidate = currentCase.topics.find(topic => topic.group === mapping.group && !state.askedTopics.includes(topic.id))
-            || currentCase.topics.find(topic => topic.group === mapping.group);
-          if (candidate) return { topic: candidate, score: 1 };
+        const matched = mapping.terms.some(term =>
+          qTokens.some(token => tokensSimilar(canonicalToken(term), token))
+        );
+        if (matched) {
+          return currentCase.topics.find(topic =>
+            topic.group === mapping.group && !state.askedTopics.includes(topic.id)
+          ) || currentCase.topics.find(topic => topic.group === mapping.group);
         }
       }
-
-      return { topic: null, score: 0 };
+      return null;
     }
 
-    function normalize(value) {
-      return value
+    function looksCompound(question) {
+      const q = normalizeBasic(question);
+      return (question.match(/\?/g) || []).length > 1 ||
+        /\b(?:and|also|plus|as well as)\b/.test(q) ||
+        /[,;]/.test(question);
+    }
+
+    function normalizeBasic(value) {
+      let normalized = String(value || "")
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/-/g, " ")
         .replace(/\s+/g, " ")
         .trim();
+
+      PHRASE_ALIASES.forEach(([pattern, replacement]) => {
+        normalized = normalized.replace(pattern, replacement);
+      });
+
+      return normalized.replace(/\s+/g, " ").trim();
+    }
+
+    function normalize(value) {
+      return normalizeBasic(value);
+    }
+
+    function canonicalTokens(value) {
+      return normalizeBasic(value)
+        .split(" ")
+        .filter(Boolean)
+        .map(canonicalToken)
+        .filter(token => token.length > 1);
+    }
+
+    function canonicalToken(token) {
+      const aliased = WORD_ALIASES[token] || token;
+      return simpleStem(aliased);
+    }
+
+    function simpleStem(token) {
+      if (token.length <= 3) return token;
+      if (token.endsWith("ies") && token.length > 5) return `${token.slice(0, -3)}y`;
+      if (token.endsWith("ing") && token.length > 6) return token.slice(0, -3);
+      if (token.endsWith("ed") && token.length > 5) return token.slice(0, -2);
+      if (token.endsWith("es") && token.length > 5) return token.slice(0, -2);
+      if (token.endsWith("s") && token.length > 4) return token.slice(0, -1);
+      return token;
+    }
+
+    function tokensSimilar(a, b) {
+      if (!a || !b) return false;
+      if (a === b) return true;
+      if (a.length >= 4 && (a.startsWith(b) || b.startsWith(a))) {
+        return Math.min(a.length, b.length) >= 4;
+      }
+
+      const longest = Math.max(a.length, b.length);
+      if (longest < 5) return false;
+      const allowed = longest >= 9 ? 2 : 1;
+      return levenshteinDistance(a, b) <= allowed;
+    }
+
+    function levenshteinDistance(a, b) {
+      const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+
+      for (let i = 1; i <= a.length; i++) {
+        let diagonal = previous[0];
+        previous[0] = i;
+
+        for (let j = 1; j <= b.length; j++) {
+          const old = previous[j];
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          previous[j] = Math.min(
+            previous[j] + 1,
+            previous[j - 1] + 1,
+            diagonal + cost
+          );
+          diagonal = old;
+        }
+      }
+
+      return previous[b.length];
     }
 
     function renderTranscript() {
