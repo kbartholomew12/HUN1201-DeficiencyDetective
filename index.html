@@ -1,0 +1,1869 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Deficiency Detective</title>
+  <style>
+    :root {
+      --ink: #24312f;
+      --muted: #5c6966;
+      --cream: #fffdf7;
+      --paper: #ffffff;
+      --sand: #f3ead8;
+      --gold: #b87917;
+      --gold-dark: #7b4d08;
+      --teal: #1f6866;
+      --teal-dark: #134846;
+      --sage: #dce8dc;
+      --rust: #9b3f2b;
+      --danger-bg: #fff0ec;
+      --line: #d5d9d5;
+      --focus: #145fa8;
+      --shadow: 0 12px 30px rgba(27, 43, 40, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(220, 232, 220, 0.8), transparent 28rem),
+        linear-gradient(180deg, #f8f3e7 0%, #f4efe4 45%, #efe9dc 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button { cursor: pointer; }
+
+    a { color: var(--teal-dark); }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -5rem;
+      z-index: 1000;
+      background: #fff;
+      color: #000;
+      padding: .75rem 1rem;
+      border: 3px solid var(--focus);
+      border-radius: .5rem;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .app-shell {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1rem 0 4rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(125deg, var(--teal-dark), var(--teal) 66%, #2b7f78);
+      border-radius: 0 0 28px 28px;
+      padding: clamp(1.6rem, 4vw, 3.3rem);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -4rem;
+      top: -5rem;
+      width: 19rem;
+      height: 19rem;
+      border: 2rem solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 .25rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #ffe5a8;
+      font-size: .82rem;
+    }
+
+    h1, h2, h3 { line-height: 1.2; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      max-width: 60rem;
+      margin: .85rem 0 0;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .65rem;
+      margin: 1rem 0;
+    }
+
+    .status-chip {
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: .55rem .75rem;
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid rgba(36,49,47,.11);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(1.1rem, 3vw, 2rem);
+      margin-top: 1rem;
+    }
+
+    .start-card {
+      width: min(760px, 100%);
+      margin: 1.2rem auto 0;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: var(--teal-dark);
+      font-weight: 850;
+      font-size: .88rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .step-label::before {
+      content: "";
+      width: .8rem;
+      height: .8rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 .25rem #f6e4be;
+    }
+
+    .muted { color: var(--muted); }
+
+    .field {
+      display: grid;
+      gap: .4rem;
+      margin-top: 1rem;
+    }
+
+    label, legend { font-weight: 800; }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid #aeb9b6;
+      border-radius: 10px;
+      padding: .78rem .85rem;
+    }
+
+    textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: .72rem 1rem;
+      font-weight: 850;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--teal-dark);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(19,72,70,.2);
+    }
+
+    .btn-primary:hover { background: #0d3b39; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--teal-dark);
+      border-color: var(--teal-dark);
+    }
+
+    .btn-warm {
+      background: var(--gold-dark);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--rust);
+      border-color: var(--rust);
+    }
+
+    .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, .75fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .patient-card {
+      border-left: .45rem solid var(--gold);
+      background: linear-gradient(135deg, #fff, #fffaf0);
+    }
+
+    .patient-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: .7rem 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: .35rem .65rem;
+      background: var(--sand);
+      border: 1px solid #ddcba7;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    blockquote {
+      margin: 1rem 0 0;
+      padding: 1rem 1.1rem;
+      border-left: .32rem solid var(--teal);
+      background: #edf7f5;
+      border-radius: 0 12px 12px 0;
+      font-size: 1.06rem;
+    }
+
+    .progress-card h2 { margin-top: 0; }
+
+    .progress-list {
+      display: grid;
+      gap: .65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .progress-item {
+      display: grid;
+      grid-template-columns: 1.35rem 1fr;
+      gap: .6rem;
+      align-items: start;
+    }
+
+    .progress-icon {
+      display: grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      margin-top: .14rem;
+      border-radius: 50%;
+      background: #e5e9e7;
+      color: #4d5b57;
+      font-size: .8rem;
+      font-weight: 900;
+    }
+
+    .progress-item.done .progress-icon {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .meter {
+      height: .65rem;
+      background: #e3e7e5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: .9rem 0 .35rem;
+    }
+
+    .meter > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #dda23f);
+      transition: width .25s ease;
+    }
+
+    .interview-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .chat-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .chat-head {
+      padding: 1.15rem 1.3rem;
+      background: var(--teal-dark);
+      color: #fff;
+    }
+
+    .chat-head h2 { margin: 0; }
+
+    .transcript {
+      min-height: 23rem;
+      max-height: 38rem;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #f8f6ef;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .message {
+      width: min(86%, 44rem);
+      margin: 0 0 .9rem;
+      padding: .8rem .95rem;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(30,45,42,.07);
+    }
+
+    .message p { margin: .25rem 0 0; }
+
+    .message-user {
+      margin-left: auto;
+      background: #dceeea;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-patient {
+      background: #fff;
+      border: 1px solid #e0e4e1;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-system {
+      width: 100%;
+      background: #fff5d8;
+      border: 1px solid #efd188;
+      box-shadow: none;
+      font-size: .92rem;
+    }
+
+    .message-label {
+      font-weight: 900;
+      color: var(--teal-dark);
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .quality {
+      display: inline-flex;
+      margin-top: .55rem;
+      border-radius: 999px;
+      padding: .2rem .5rem;
+      background: #edf0ee;
+      color: #46524f;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .ask-box {
+      padding: 1rem;
+      background: #fff;
+    }
+
+    .ask-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .65rem;
+      align-items: end;
+    }
+
+    .ask-controls textarea {
+      min-height: 4.6rem;
+    }
+
+    .question-guide {
+      position: sticky;
+      top: 1rem;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    details + details { margin-top: .7rem; }
+
+    summary {
+      cursor: pointer;
+      font-weight: 850;
+      padding: .8rem .9rem;
+      background: #f4f1e8;
+    }
+
+    details > div { padding: .85rem .95rem; }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .guide-list li + li { margin-top: .35rem; }
+
+    .alert {
+      border-radius: 12px;
+      padding: .85rem 1rem;
+      border: 1px solid;
+      margin-top: 1rem;
+    }
+
+    .alert-info {
+      background: #edf7f5;
+      border-color: #9bc7c2;
+    }
+
+    .alert-success {
+      background: #eaf5e9;
+      border-color: #9dc49a;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border-color: #d79c8f;
+    }
+
+    .diagnosis-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .7rem;
+      align-items: end;
+    }
+
+    fieldset {
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .analysis-grid .wide { grid-column: 1 / -1; }
+
+    .counter {
+      justify-self: end;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .report-box {
+      min-height: 28rem;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .88rem;
+    }
+
+    .footer-note {
+      width: min(880px, 100%);
+      margin: 1.5rem auto 0;
+      color: #46514e;
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    .save-status {
+      position: fixed;
+      z-index: 20;
+      right: 1rem;
+      bottom: 1rem;
+      border-radius: 999px;
+      padding: .55rem .8rem;
+      background: rgba(19,72,70,.94);
+      color: #fff;
+      box-shadow: var(--shadow);
+      font-size: .82rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(.5rem);
+      transition: opacity .2s ease, transform .2s ease;
+      pointer-events: none;
+    }
+
+    .save-status.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .small { font-size: .88rem; }
+
+    .noscript {
+      margin: 1rem;
+      background: #fff2e8;
+      border: 2px solid var(--rust);
+      padding: 1rem;
+    }
+
+    @media (max-width: 850px) {
+      .case-grid, .interview-layout { grid-template-columns: 1fr; }
+      .question-guide { position: static; }
+      .status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .app-shell { width: min(100% - 1rem, 1120px); }
+      .hero { padding: 1.4rem 1rem; }
+      .card { padding: 1rem; }
+      .analysis-grid, .diagnosis-box, .ask-controls { grid-template-columns: 1fr; }
+      .status-strip { grid-template-columns: 1fr 1fr; }
+      .message { width: 94%; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero, #startScreen, #caseArea, #interviewArea, #diagnosisArea, #analysisArea,
+      .button-row, .save-status, .footer-note { display: none !important; }
+      #reportArea { display: block !important; box-shadow: none; border: 0; }
+      .report-box { border: 0; min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to activity</a>
+
+  <header class="hero">
+    <div class="app-shell">
+      <p class="eyebrow">HUN1201 Micronutrient Investigation</p>
+      <h1>Deficiency Detective</h1>
+      <p>Interview a simulated patient, identify the vitamin or mineral deficiency, and build a food-first response using evidence from Modules 6 and 7.</p>
+      <div class="status-strip" aria-label="Activity features">
+        <span class="status-chip">No account</span>
+        <span class="status-chip">No AI service</span>
+        <span class="status-chip">Saved locally</span>
+        <span class="status-chip">12 possible cases</span>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript">This activity requires JavaScript. Please enable JavaScript and reload the page.</div>
+  </noscript>
+
+  <main id="main" class="app-shell" tabindex="-1">
+    <section id="startScreen" class="card start-card" aria-labelledby="startTitle">
+      <span class="step-label">Begin</span>
+      <h2 id="startTitle">Open your case file</h2>
+      <p>You will receive one randomized patient. Your case remains assigned on this browser, even if you refresh the page. Ask your own questions rather than selecting from a list.</p>
+
+      <div class="field">
+        <label for="studentName">Your name</label>
+        <input id="studentName" type="text" autocomplete="name" maxlength="80" placeholder="Enter the name you use in Canvas">
+        <span class="muted small">Your name and responses stay in this browser until you copy or download your report.</span>
+      </div>
+
+      <div class="button-row">
+        <button id="startButton" class="btn btn-primary" type="button">Assign My Case</button>
+      </div>
+    </section>
+
+    <div id="activity" class="hidden">
+      <section id="caseArea" class="case-grid" aria-label="Assigned case">
+        <article class="card patient-card">
+          <span class="step-label">Step 1: Review the opening concern</span>
+          <h2 id="patientName">Patient</h2>
+          <div class="patient-meta">
+            <span id="patientAge" class="badge"></span>
+            <span id="caseCode" class="badge"></span>
+          </div>
+          <blockquote id="openingStatement"></blockquote>
+          <p class="muted small"><strong>Important:</strong> This is a fictional learning simulation, not medical advice or a real diagnosis.</p>
+        </article>
+
+        <aside class="card progress-card" aria-labelledby="progressTitle">
+          <h2 id="progressTitle">Investigation progress</h2>
+          <div class="meter" aria-hidden="true"><span id="progressMeter"></span></div>
+          <p id="progressSummary" class="small muted"></p>
+          <ul class="progress-list">
+            <li id="reqQuestions" class="progress-item">
+              <span class="progress-icon" aria-hidden="true">1</span>
+              <span>Uncover at least six different interview topics</span>
+            </li>
+            <li id="reqCategories" class="progress-item">
+              <span class="progress-icon" aria-hidden="true">2</span>
+              <span>Investigate at least three evidence categories</span>
+            </li>
+            <li id="reqSymptoms" class="progress-item">
+              <span class="progress-icon" aria-hidden="true">3</span>
+              <span>Ask about symptoms</span>
+            </li>
+            <li id="reqCause" class="progress-item">
+              <span class="progress-icon" aria-hidden="true">4</span>
+              <span>Ask about diet, absorption, losses, or risk</span>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="interviewArea" class="interview-layout">
+        <article class="card chat-card" aria-labelledby="interviewTitle">
+          <div class="chat-head">
+            <span class="step-label" style="color:#fff">Step 2</span>
+            <h2 id="interviewTitle">Interview the patient</h2>
+          </div>
+
+          <div id="transcript" class="transcript" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+          <form id="questionForm" class="ask-box">
+            <div class="ask-controls">
+              <div class="field" style="margin-top:0">
+                <label for="questionInput">Ask one question</label>
+                <textarea id="questionInput" maxlength="260" placeholder="Example: What foods do you usually eat in a day?" required></textarea>
+                <span id="questionCount" class="counter">0/260</span>
+              </div>
+              <button class="btn btn-primary" type="submit">Ask</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="question-guide" aria-label="Interview support">
+          <div class="card">
+            <h2 style="margin-top:0">Detective notebook</h2>
+            <p class="small">The patient answers only what you ask. Repeating the same topic will not advance your investigation.</p>
+
+            <details>
+              <summary>Evidence categories</summary>
+              <div>
+                <ul class="guide-list">
+                  <li>Current symptoms</li>
+                  <li>Usual foods and drinks</li>
+                  <li>Foods avoided or limited</li>
+                  <li>Digestion and absorption</li>
+                  <li>Medications or supplements</li>
+                  <li>Losses and health history</li>
+                  <li>Lifestyle and life stage</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>What makes a strong question?</summary>
+              <div>
+                <p class="small">A strong question targets one useful area and can help confirm or rule out more than one nutrient.</p>
+                <p class="small"><strong>Stronger:</strong> “Do you eat fish, eggs, dairy, or fortified foods?”</p>
+                <p class="small"><strong>Weaker:</strong> “Is it vitamin D?”</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Stuck?</summary>
+              <div>
+                <p class="small">Review the opening concern. Ask what changed, what the patient usually eats, and whether anything could reduce absorption or increase nutrient losses.</p>
+              </div>
+            </details>
+          </div>
+        </aside>
+      </section>
+
+      <section id="diagnosisArea" class="card" aria-labelledby="diagnosisTitle">
+        <span class="step-label">Step 3: Make a diagnosis</span>
+        <h2 id="diagnosisTitle">Choose the most likely deficiency</h2>
+        <p id="diagnosisGateMessage" class="alert alert-info">Complete the investigation requirements before diagnosing.</p>
+
+        <form id="diagnosisForm">
+          <div class="diagnosis-box">
+            <div class="field" style="margin-top:0">
+              <label for="diagnosisSelect">Vitamin or mineral</label>
+              <select id="diagnosisSelect" disabled required>
+                <option value="">Select one</option>
+              </select>
+            </div>
+            <button id="diagnosisButton" class="btn btn-warm" type="submit" disabled>Submit Diagnosis</button>
+          </div>
+        </form>
+
+        <div id="diagnosisFeedback" aria-live="assertive"></div>
+      </section>
+
+      <section id="analysisArea" class="card hidden" aria-labelledby="analysisTitle">
+        <span class="step-label">Step 4: Analyze and respond</span>
+        <h2 id="analysisTitle">Complete your case analysis</h2>
+        <p>Your writing should reflect your own reasoning. Use specific evidence from the interview and the Module 6 and 7 readings.</p>
+
+        <form id="analysisForm">
+          <div class="analysis-grid">
+            <div class="field wide">
+              <label for="supportingClues">Three clues that support your diagnosis</label>
+              <textarea id="supportingClues" data-report-field="supportingClues" minlength="40" maxlength="900" required></textarea>
+              <span class="muted small">Connect each clue to the nutrient rather than only listing symptoms.</span>
+            </div>
+
+            <div class="field">
+              <label for="alternateNutrient">One other nutrient you considered and how you ruled it out</label>
+              <textarea id="alternateNutrient" data-report-field="alternateNutrient" minlength="30" maxlength="700" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="likelyCause">Likely cause of the deficiency</label>
+              <textarea id="likelyCause" data-report-field="likelyCause" minlength="30" maxlength="700" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="foodChanges">Two specific food changes</label>
+              <textarea id="foodChanges" data-report-field="foodChanges" minlength="35" maxlength="800" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="absorptionStrategy">One absorption, preparation, or food-pairing strategy</label>
+              <textarea id="absorptionStrategy" data-report-field="absorptionStrategy" minlength="25" maxlength="700" required></textarea>
+            </div>
+
+            <div class="field wide">
+              <label for="bestQuestion">Your most useful question and why it mattered</label>
+              <textarea id="bestQuestion" data-report-field="bestQuestion" minlength="30" maxlength="700" required></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" type="submit">Generate My Case Report</button>
+          </div>
+          <div id="analysisFeedback" aria-live="assertive"></div>
+        </form>
+      </section>
+
+      <section id="reportArea" class="card hidden" aria-labelledby="reportTitle">
+        <span class="step-label">Step 5: Submit in Canvas</span>
+        <h2 id="reportTitle">Your Deficiency Detective report</h2>
+        <p>Copy the complete report and paste it into the Canvas Discussion. Review it before submitting.</p>
+
+        <label for="reportOutput">Completed report</label>
+        <textarea id="reportOutput" class="report-box" readonly></textarea>
+
+        <div class="button-row">
+          <button id="copyReport" class="btn btn-primary" type="button">Copy Report</button>
+          <button id="downloadReport" class="btn btn-secondary" type="button">Download .txt</button>
+          <button id="printReport" class="btn btn-secondary" type="button">Print</button>
+          <button id="editAnalysis" class="btn btn-secondary" type="button">Edit Analysis</button>
+        </div>
+        <div id="copyFeedback" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Need to restart the interview?</summary>
+          <div>
+            <p class="small">This clears your questions and analysis but keeps the same assigned patient. It does not provide a new case.</p>
+            <button id="restartSameCase" class="btn btn-danger" type="button">Restart This Case</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <p class="footer-note">Built as a closed, account-free simulation. Patient responses are limited to the evidence programmed into each case.</p>
+  </main>
+
+  <div id="saveStatus" class="save-status" role="status">Saved in this browser</div>
+
+  <script>
+    "use strict";
+
+    const APP_VERSION = 1;
+    const STORAGE_KEY = "deficiencyDetective_v1";
+
+    const CASES = [
+      {
+        id: "V-A",
+        nutrient: "Vitamin A",
+        patient: { name: "Jordan", age: 31 },
+        opening: "Driving after dark has become difficult. My eyes take a long time to adjust when I leave a bright room.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "The biggest change is my vision in dim light. My eyes feel dry, and my skin has become rough."),
+          T("vision", "Vision and eyes", "symptoms", "high",
+            ["vision", "eyes", "eye", "night", "dark", "dim light", "see at night", "driving"],
+            "I see fairly well during the day, but I struggle in dim lighting. My eyes also feel unusually dry."),
+          T("skin", "Skin", "symptoms", "useful",
+            ["skin", "rough", "dry skin", "bumps", "lumps"],
+            "My skin has become rough, especially on my arms."),
+          T("immunity", "Illness and immunity", "symptoms", "useful",
+            ["infection", "sick", "illness", "immune", "colds", "healing"],
+            "I have been catching infections more often than usual."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I eat mostly pasta, rice, bread, and a few protein foods. I do not eat many vegetables."),
+          T("produce", "Orange and dark-green produce", "diet", "high",
+            ["carrot", "sweet potato", "pumpkin", "spinach", "dark green", "orange vegetables", "cantaloupe", "fruits and vegetables", "produce"],
+            "I rarely eat carrots, sweet potatoes, pumpkin, spinach, or cantaloupe."),
+          T("fat-intake", "Dietary fat", "absorption", "high",
+            ["fat intake", "dietary fat", "low fat", "avoid fat", "oil", "avocado", "nuts", "fat with meals"],
+            "I have been trying to remove nearly all fat from my meals."),
+          T("digestion", "Digestive health", "absorption", "useful",
+            ["digest", "digestion", "absorb", "absorption", "diarrhea", "vomit", "stomach", "intestine", "bile"],
+            "I do not have vomiting or diarrhea, and I have not been diagnosed with a digestive condition."),
+          T("taste-smell", "Taste, smell, and wounds", "ruleout", "useful",
+            ["taste", "smell", "wound", "cut", "heal"],
+            "My taste and smell seem normal, and cuts heal normally."),
+          T("bleeding-neuro-bone", "Other symptoms", "ruleout", "useful",
+            ["bleeding", "bruise", "bone pain", "fracture", "numb", "tingling"],
+            "I have not noticed unusual bleeding, bone pain, numbness, or tingling.")
+        ]
+      },
+      {
+        id: "V-D",
+        nutrient: "Vitamin D",
+        patient: { name: "Morgan", age: 67 },
+        opening: "A recent scan showed that my bones are softer and weaker than expected.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I have a dull ache in my bones, and my clinician used the term osteomalacia."),
+          T("bones", "Bone symptoms", "symptoms", "high",
+            ["bone", "bones", "fracture", "osteomalacia", "weak bones", "pain", "ache"],
+            "I have a dull ache in my bones, and my clinician used the term osteomalacia."),
+          T("sun", "Sun exposure", "lifestyle", "high",
+            ["sun", "sunlight", "outside", "outdoors", "uv", "winter", "indoors", "sunscreen"],
+            "I spend most of the day indoors and live where winters are long."),
+          T("age", "Age-related risk", "risk", "useful",
+            ["age", "older", "elderly", "how old"],
+            "I am 67 years old."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I eat a varied diet, but I rarely eat fatty fish and I use an unfortified plant beverage."),
+          T("milk-fortification", "Milk and fortified alternatives", "diet", "high",
+            ["milk", "plant milk", "plant beverage", "fortified", "fortification", "soy milk", "almond milk"],
+            "I do not drink cow's milk. My plant beverage is not fortified."),
+          T("fish-eggs", "Fish and eggs", "diet", "high",
+            ["fish", "salmon", "tuna", "mackerel", "sardines", "egg", "eggs", "mushroom"],
+            "I rarely eat fatty fish and only occasionally eat eggs or mushrooms."),
+          T("calcium", "Calcium intake", "ruleout", "useful",
+            ["calcium", "yogurt", "cheese", "tofu", "canned salmon"],
+            "I eat yogurt and cheese regularly, so I do get calcium."),
+          T("digestion", "Digestive health", "absorption", "useful",
+            ["digest", "digestion", "absorb", "absorption", "diarrhea", "stomach", "intestine", "bile"],
+            "I do not know of any digestive or fat-absorption problem."),
+          T("other-symptoms", "Other symptoms", "ruleout", "useful",
+            ["bleeding", "bruise", "night vision", "eyes", "tingling", "numb"],
+            "I have not noticed unusual bleeding, night-vision problems, numbness, or tingling.")
+        ]
+      },
+      {
+        id: "V-K",
+        nutrient: "Vitamin K",
+        patient: { name: "Casey", age: 42 },
+        opening: "Small cuts seem to bleed much longer than they used to, and I bruise very easily.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "Small cuts take a long time to stop bleeding, and I have bruises I cannot explain."),
+          T("bleeding", "Bleeding", "symptoms", "high",
+            ["bleed", "bleeding", "blood", "clot", "cuts", "hemorrhage"],
+            "A small shaving cut took a surprisingly long time to stop bleeding."),
+          T("bruising", "Bruising", "symptoms", "high",
+            ["bruise", "bruising", "black and blue"],
+            "I have bruises that I cannot explain."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "Most of my meals are refined grains and lean protein. I rarely eat dark-green vegetables."),
+          T("leafy-greens", "Dark-green vegetables", "diet", "high",
+            ["spinach", "kale", "collard", "broccoli", "peas", "leafy", "green vegetables", "vegetables"],
+            "I rarely eat spinach, kale, collards, broccoli, or peas."),
+          T("fat-intake", "Dietary fat", "absorption", "high",
+            ["fat intake", "dietary fat", "low fat", "avoid fat", "oil", "avocado", "nuts", "fat with meals"],
+            "I avoid oils, nuts, avocado, and nearly all other fats."),
+          T("fat-absorption", "Fat absorption", "absorption", "high",
+            ["fat absorption", "absorb fat", "malabsorption", "bile", "gallbladder", "digestive condition", "stool"],
+            "My clinician has said that I do not absorb fat normally."),
+          T("medications", "Medications", "medications", "high",
+            ["medicine", "medication", "drug", "blood thinner", "warfarin", "coumadin", "antibiotic"],
+            "I am not taking a blood thinner. I recently finished an extended course of antibiotics."),
+          T("gums-healing", "Gums and wound healing", "ruleout", "useful",
+            ["gum", "gums", "mouth", "wound", "heal", "infection"],
+            "My gums are normal, and my wounds close normally once the bleeding stops."),
+          T("other-symptoms", "Other symptoms", "ruleout", "useful",
+            ["night vision", "eyes", "bone pain", "numb", "tingling"],
+            "I do not have night-vision problems, bone pain, numbness, or tingling.")
+        ]
+      },
+      {
+        id: "V-C",
+        nutrient: "Vitamin C",
+        patient: { name: "Taylor", age: 24 },
+        opening: "My gums have started bleeding, and I feel tired even after sleeping.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "My gums are swollen and bleed, small cuts heal slowly, and I feel tired."),
+          T("gums", "Mouth and gums", "symptoms", "high",
+            ["gum", "gums", "mouth", "teeth", "brush", "bleeding gums", "swollen gums"],
+            "My gums are swollen and bleed when I brush."),
+          T("healing-bruising", "Healing and bruising", "symptoms", "high",
+            ["wound", "cut", "heal", "healing", "bruise", "bruising", "collagen"],
+            "Small cuts heal slowly, and I bruise more easily."),
+          T("immunity", "Illness and immunity", "symptoms", "useful",
+            ["infection", "sick", "illness", "immune", "colds"],
+            "I have been getting infections more often."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I mostly eat packaged noodles, crackers, frozen meals, and snack foods."),
+          T("produce", "Fresh produce", "diet", "high",
+            ["fruit", "vegetable", "produce", "orange", "strawberry", "kiwi", "pepper", "tomato", "potato", "guava", "citrus"],
+            "I rarely eat fresh fruits or vegetables."),
+          T("cooking-storage", "Cooking and storage", "absorption", "high",
+            ["cook", "cooking", "boil", "heat", "storage", "store", "refrigerator", "fresh", "microwave", "steam"],
+            "When I buy vegetables, I boil them for a long time or leave them in the refrigerator for weeks."),
+          T("smoking", "Smoking", "lifestyle", "high",
+            ["smoke", "smoking", "cigarette", "tobacco"],
+            "I smoke every day."),
+          T("clotting", "Clotting", "ruleout", "useful",
+            ["clot", "stop bleeding", "prolonged bleeding", "hemorrhage"],
+            "Cuts eventually clot. The bigger problems are my gums, bruising, and slow healing."),
+          T("night-neuro", "Other symptoms", "ruleout", "useful",
+            ["night vision", "eyes", "numb", "tingling", "balance"],
+            "My night vision is normal, and I have no numbness or balance problems.")
+        ]
+      },
+      {
+        id: "V-F",
+        nutrient: "Folate",
+        patient: { name: "Riley", age: 28 },
+        opening: "I have been exhausted, short of breath, and unable to concentrate. My blood test showed unusually large red blood cells.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I feel weak, get headaches, become short of breath easily, and cannot concentrate well."),
+          T("anemia", "Anemia symptoms", "symptoms", "high",
+            ["anemia", "red blood", "blood cells", "fatigue", "tired", "weak", "short of breath", "headache", "concentrate"],
+            "My clinician described macrocytic anemia with large, immature red blood cells."),
+          T("neurological", "Neurological symptoms", "ruleout", "high",
+            ["numb", "tingling", "balance", "memory", "nerve", "neurological"],
+            "I do not have tingling, numbness, or balance problems."),
+          T("pregnancy", "Pregnancy and life stage", "risk", "high",
+            ["pregnant", "pregnancy", "baby", "prenatal", "trying to conceive"],
+            "I recently learned that I am pregnant."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I eat eggs, dairy, poultry, and meat, but very few leafy greens, beans, fruit, or grain foods."),
+          T("folate-foods", "Folate-rich foods", "diet", "high",
+            ["leafy", "greens", "beans", "lentils", "avocado", "orange", "legumes", "fortified grains", "enriched grains"],
+            "I rarely eat leafy greens, beans, lentils, avocado, oranges, or fortified grains."),
+          T("grains", "Enriched and fortified grains", "diet", "high",
+            ["bread", "cereal", "pasta", "grain", "fortified", "enriched"],
+            "I avoid bread, cereal, and pasta, including enriched or fortified versions."),
+          T("alcohol-smoking", "Alcohol and smoking", "lifestyle", "high",
+            ["alcohol", "drink alcohol", "drinking", "smoke", "smoking", "cigarette"],
+            "I drink alcohol regularly and also smoke."),
+          T("animal-foods", "Animal foods", "ruleout", "useful",
+            ["meat", "poultry", "fish", "egg", "dairy", "animal foods"],
+            "I eat eggs, dairy, poultry, and meat."),
+          T("digestion", "Digestive health", "absorption", "useful",
+            ["digest", "digestion", "absorb", "absorption", "celiac", "crohn", "stomach", "intestine", "surgery"],
+            "I have not been diagnosed with a digestive condition or had stomach surgery.")
+        ]
+      },
+      {
+        id: "V-B12",
+        nutrient: "Vitamin B12",
+        patient: { name: "Avery", age: 59 },
+        opening: "I am tired all the time, and lately my feet have started tingling.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I am very tired, my hands and feet tingle, and I sometimes feel unsteady."),
+          T("neurological", "Neurological symptoms", "symptoms", "high",
+            ["numb", "tingling", "balance", "memory", "nerve", "neurological", "feet", "hands", "unsteady"],
+            "My hands and feet tingle, I sometimes feel unsteady, and my memory is not as sharp."),
+          T("anemia", "Anemia and blood cells", "symptoms", "high",
+            ["anemia", "red blood", "blood cells", "fatigue", "tired", "macrocytic", "large cells"],
+            "My clinician said I have large, immature red blood cells."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I regularly eat fish, eggs, dairy, and poultry. I also eat greens, beans, oranges, and fortified cereal."),
+          T("animal-foods", "Animal foods", "diet", "high",
+            ["meat", "poultry", "fish", "egg", "dairy", "animal foods", "vegan", "vegetarian"],
+            "I regularly eat fish, eggs, dairy, and poultry."),
+          T("stomach-surgery", "Stomach surgery", "absorption", "high",
+            ["surgery", "bariatric", "gastric", "stomach surgery", "bypass", "sleeve"],
+            "I had bariatric stomach surgery several years ago."),
+          T("intrinsic-factor", "Intrinsic factor and absorption", "absorption", "high",
+            ["intrinsic factor", "absorb b12", "absorption", "pernicious", "stomach acid", "low acid"],
+            "My clinician said my stomach may not make enough intrinsic factor."),
+          T("folate-foods", "Folate-rich foods", "ruleout", "useful",
+            ["leafy", "greens", "beans", "lentils", "avocado", "orange", "folate", "fortified cereal"],
+            "I eat greens, beans, oranges, and fortified cereal regularly."),
+          T("medications", "Medications and supplements", "medications", "useful",
+            ["medicine", "medication", "drug", "supplement", "antacid", "metformin"],
+            "I take a daily multivitamin, but my clinician is concerned that oral intake may not solve an absorption problem."),
+          T("other-symptoms", "Other symptoms", "ruleout", "useful",
+            ["bleeding", "bone pain", "night vision", "gums"],
+            "I do not have unusual bleeding, bone pain, night-vision problems, or swollen gums.")
+        ]
+      },
+      {
+        id: "M-Fe",
+        nutrient: "Iron",
+        patient: { name: "Alexis", age: 21 },
+        opening: "I am constantly tired and cold, and I become dizzy when I stand up.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I feel exhausted, cold, pale, lightheaded, and unable to concentrate well."),
+          T("anemia", "Anemia symptoms", "symptoms", "high",
+            ["anemia", "fatigue", "tired", "cold", "pale", "pallor", "dizzy", "lightheaded", "concentrate"],
+            "People say I look pale. I am tired, cold, and sometimes lightheaded."),
+          T("blood-loss", "Blood loss", "risk", "high",
+            ["period", "menstrual", "menstruation", "blood loss", "bleeding", "heavy cycle"],
+            "My menstrual periods are heavy."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I do not eat meat, poultry, or fish. I eat beans, grains, and spinach, but little fruit or other produce."),
+          T("animal-iron", "Heme iron foods", "diet", "high",
+            ["meat", "beef", "chicken", "pork", "fish", "heme", "animal foods"],
+            "I do not eat meat, poultry, or fish."),
+          T("plant-iron", "Plant iron foods", "diet", "high",
+            ["beans", "lentils", "tofu", "spinach", "cereal", "plant iron", "non heme", "grains"],
+            "I eat beans, grains, and spinach."),
+          T("vitamin-c", "Vitamin C pairing", "absorption", "high",
+            ["vitamin c", "orange", "citrus", "tomato", "pepper", "strawberry", "fruit with meals"],
+            "I rarely eat fruit, tomatoes, or peppers with my meals."),
+          T("tea-coffee", "Tea and coffee", "absorption", "high",
+            ["tea", "coffee", "wine", "polyphenol", "drink with meals"],
+            "I drink tea with nearly every meal."),
+          T("calcium", "Calcium competition", "absorption", "useful",
+            ["calcium", "milk", "dairy", "supplement"],
+            "I often take a large calcium supplement with breakfast."),
+          T("neuro-thyroid", "Other symptoms", "ruleout", "useful",
+            ["tingling", "numb", "balance", "neck", "thyroid", "goiter"],
+            "I do not have tingling, numbness, balance problems, or swelling in my neck.")
+        ]
+      },
+      {
+        id: "M-Ca",
+        nutrient: "Calcium",
+        patient: { name: "Jamie", age: 23 },
+        opening: "I developed a stress fracture, and a bone scan showed that my bone density is lower than expected for my age.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I developed a stress fracture, and a scan showed low bone density for my age."),
+          T("bones", "Bone health", "symptoms", "high",
+            ["bone", "fracture", "density", "osteoporosis", "stress fracture", "weak bones"],
+            "I developed a stress fracture, and my bone density is lower than expected."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I avoid dairy and rarely eat tofu, canned fish with bones, almonds, or calcium-fortified foods."),
+          T("dairy", "Dairy foods", "diet", "high",
+            ["milk", "yogurt", "cheese", "dairy"],
+            "I do not consume milk, yogurt, or cheese."),
+          T("plant-beverage", "Plant beverage fortification", "diet", "high",
+            ["plant milk", "plant beverage", "soy milk", "almond milk", "fortified", "fortification", "label"],
+            "I drink an organic plant beverage, but its label lists almost no calcium."),
+          T("other-calcium-foods", "Other calcium foods", "diet", "high",
+            ["tofu", "canned fish", "salmon bones", "sardine", "almond", "kale", "broccoli", "calcium foods"],
+            "I rarely eat tofu, canned fish with bones, almonds, kale, broccoli, or calcium-fortified foods."),
+          T("vitamin-d", "Vitamin D", "ruleout", "useful",
+            ["vitamin d", "sun", "sunlight", "fortified cereal", "fatty fish"],
+            "I eat vitamin D-fortified cereal and spend time outdoors."),
+          T("antacids", "Antacid use", "medications", "high",
+            ["antacid", "acid reducer", "heartburn", "stomach acid", "medicine", "medication"],
+            "I take antacids several times each day."),
+          T("supplements", "Calcium supplements", "absorption", "high",
+            ["calcium supplement", "tablet", "dose", "supplement", "take calcium"],
+            "When I remember, I take one very large calcium tablet all at once."),
+          T("exercise", "Weight-bearing activity", "lifestyle", "useful",
+            ["exercise", "activity", "weight bearing", "walk", "resistance", "strength training"],
+            "I do very little weight-bearing activity.")
+        ]
+      },
+      {
+        id: "M-Mg",
+        nutrient: "Magnesium",
+        patient: { name: "Cameron", age: 64 },
+        opening: "I have frequent muscle cramps and numbness in my hands.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "I have frequent cramps, numbness in my hands, poor appetite, nausea, and an abnormal heart rhythm."),
+          T("muscle-nerve", "Muscle and nerve symptoms", "symptoms", "high",
+            ["muscle", "cramp", "numb", "tingling", "seizure", "weakness", "hands"],
+            "The cramps are frequent, and parts of my hands sometimes feel numb."),
+          T("heart", "Heart rhythm", "symptoms", "high",
+            ["heart", "rhythm", "heartbeat", "palpitation", "cardiac"],
+            "My clinician noticed an abnormal heart rhythm."),
+          T("appetite-nausea", "Appetite and nausea", "symptoms", "useful",
+            ["appetite", "nausea", "vomit", "eat less"],
+            "My appetite has decreased, and I sometimes feel nauseated."),
+          T("crohns", "Digestive condition", "absorption", "high",
+            ["crohn", "celiac", "digestive condition", "malabsorption", "absorb", "intestine", "diarrhea"],
+            "I have Crohn's disease."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I eat very few leafy greens, beans, nuts, seeds, or whole grains."),
+          T("magnesium-foods", "Magnesium-rich foods", "diet", "high",
+            ["leafy", "greens", "bean", "legume", "nut", "seed", "whole grain", "potato", "chocolate"],
+            "I eat very few leafy greens, beans, nuts, seeds, potatoes, or whole grains."),
+          T("refining", "Whole versus refined grains", "diet", "useful",
+            ["refined", "whole grain", "white bread", "grain"],
+            "Most of my grain foods are refined."),
+          T("vomiting-diuretic", "Potassium loss factors", "ruleout", "useful",
+            ["vomit", "vomiting", "diuretic", "water pill", "urination"],
+            "I am not vomiting and do not take a diuretic."),
+          T("alcohol-age", "Additional risk factors", "risk", "useful",
+            ["alcohol", "drinking", "age", "older", "diabetes"],
+            "I am 64 and drink alcohol occasionally, but not heavily.")
+        ]
+      },
+      {
+        id: "M-K",
+        nutrient: "Potassium",
+        patient: { name: "Drew", age: 47 },
+        opening: "My muscles feel weak, I keep getting cramps, and I have become constipated.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "My muscles feel weak, I have frequent cramps and constipation, and my heartbeat sometimes feels irregular."),
+          T("muscle", "Muscle symptoms", "symptoms", "high",
+            ["muscle", "weak", "weakness", "cramp", "legs"],
+            "My legs feel weak, and the cramps are getting more frequent."),
+          T("constipation", "Constipation", "symptoms", "high",
+            ["constipation", "constipated", "bowel", "stool"],
+            "I have been constipated."),
+          T("heart-breathing", "Heart and breathing", "symptoms", "high",
+            ["heart", "heartbeat", "rhythm", "breath", "respiratory", "palpitation"],
+            "Sometimes my heartbeat feels irregular, and severe activity leaves me short of breath."),
+          T("vomiting", "Vomiting and losses", "risk", "high",
+            ["vomit", "vomiting", "illness", "fluid loss", "losses"],
+            "I had repeated vomiting during a recent illness."),
+          T("diuretic", "Diuretic medication", "medications", "high",
+            ["diuretic", "water pill", "urination", "medicine", "medication"],
+            "I take a diuretic that increases urination."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I eat very little fresh produce and rarely eat potatoes, beans, or dairy foods."),
+          T("potassium-foods", "Potassium-rich foods", "diet", "high",
+            ["fruit", "vegetable", "potato", "bean", "lentil", "tomato", "orange", "melon", "banana", "milk", "yogurt", "avocado"],
+            "I eat very little fresh produce and rarely eat potatoes, beans, milk, yogurt, or avocado."),
+          T("processing", "Food processing and cooking", "absorption", "useful",
+            ["canned", "frozen", "fresh", "boil", "cooking", "processing", "water"],
+            "Most vegetables I eat are canned, and I usually boil potatoes in a lot of water and discard the water."),
+          T("zinc-magnesium", "Other symptoms", "ruleout", "useful",
+            ["taste", "smell", "wound", "heal", "numb", "tingling"],
+            "I have no taste changes, wound-healing problems, numbness, or tingling.")
+        ]
+      },
+      {
+        id: "M-Zn",
+        nutrient: "Zinc",
+        patient: { name: "Sam", age: 72 },
+        opening: "Food does not taste the same anymore, and a cut on my leg is taking forever to heal.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "My taste and smell are weaker, my appetite is low, and a cut is healing very slowly."),
+          T("taste-smell", "Taste and smell", "symptoms", "high",
+            ["taste", "smell", "flavor", "food tastes"],
+            "Both taste and smell seem weaker."),
+          T("appetite", "Appetite", "symptoms", "useful",
+            ["appetite", "hungry", "eat less"],
+            "Because food has little flavor, I do not feel like eating much."),
+          T("healing", "Wound healing", "symptoms", "high",
+            ["wound", "cut", "heal", "healing", "skin lesion"],
+            "A cut on my leg has been slow to close."),
+          T("immunity-memory", "Immunity and memory", "symptoms", "useful",
+            ["infection", "sick", "immune", "memory", "cognition"],
+            "I have been getting infections more often, and my memory does not feel as sharp."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I rarely eat meat or shellfish. Most of my meals are unleavened whole grains and beans."),
+          T("animal-zinc", "Animal sources of zinc", "diet", "high",
+            ["oyster", "shellfish", "crab", "beef", "pork", "meat", "yogurt", "milk"],
+            "I rarely eat meat or shellfish."),
+          T("phytates", "Phytates and grains", "absorption", "high",
+            ["phytate", "whole grain", "unleavened", "bread", "beans", "calcium"],
+            "Most of my meals are unleavened whole grains and beans."),
+          T("celiac", "Malabsorption", "absorption", "high",
+            ["celiac", "cystic fibrosis", "malabsorption", "absorb", "digestive condition", "diarrhea"],
+            "I have celiac disease."),
+          T("age", "Age-related risk", "risk", "useful",
+            ["age", "older", "elderly", "how old"],
+            "I am 72 years old.")
+        ]
+      },
+      {
+        id: "M-I",
+        nutrient: "Iodine",
+        patient: { name: "Quinn", age: 35 },
+        opening: "I have developed a visible swelling in the lower part of my neck.",
+        topics: [
+          T("general-symptoms", "Current symptoms", "symptoms", "high",
+            ["what symptoms", "how do you feel", "what is wrong", "main concern", "health problems", "what changed"],
+            "My thyroid gland is enlarged, and I feel more sluggish than I used to."),
+          T("neck-thyroid", "Neck and thyroid", "symptoms", "high",
+            ["neck", "swelling", "thyroid", "goiter", "gland", "lump"],
+            "My clinician said my thyroid gland is enlarged."),
+          T("energy-metabolism", "Energy and metabolism", "symptoms", "useful",
+            ["energy", "tired", "fatigue", "sluggish", "metabolism", "growth"],
+            "I feel sluggish and seem to have less energy than before."),
+          T("usual-diet", "Usual diet", "diet", "high",
+            ["what do you eat", "typical diet", "usual diet", "typical meals", "usual meals", "breakfast", "lunch", "dinner", "snacks"],
+            "I avoid seafood, seaweed, dairy, and eggs, and I use non-iodized specialty salt."),
+          T("salt", "Salt choice", "diet", "high",
+            ["salt", "iodized", "sea salt", "himalayan", "specialty salt"],
+            "I use specialty sea salt that is not iodized."),
+          T("seafood-seaweed", "Seafood and seaweed", "diet", "high",
+            ["fish", "seafood", "shellfish", "shrimp", "cod", "seaweed", "nori"],
+            "I do not eat fish, shellfish, or seaweed."),
+          T("dairy-eggs", "Dairy and eggs", "diet", "high",
+            ["milk", "yogurt", "dairy", "egg", "eggs"],
+            "I avoid both dairy foods and eggs."),
+          T("labels", "Iodine labels and fortification", "diet", "useful",
+            ["label", "fortified", "iodine source", "check iodine"],
+            "I have not checked any labels for iodine or iodized salt."),
+          T("medications", "Medications and health history", "medications", "useful",
+            ["medicine", "medication", "thyroid medication", "surgery"],
+            "I am not taking thyroid medication and have not had thyroid surgery."),
+          T("other-symptoms", "Other symptoms", "ruleout", "useful",
+            ["night vision", "bleeding", "tingling", "dizzy", "anemia"],
+            "I have no night-vision problems, unusual bleeding, tingling, dizziness, or known anemia.")
+        ]
+      }
+    ];
+
+    function T(id, label, group, quality, terms, answer) {
+      return { id, label, group, quality, terms, answer };
+    }
+
+    const DIAGNOSES = [
+      "Vitamin A", "Vitamin D", "Vitamin E", "Vitamin K",
+      "Thiamin", "Riboflavin", "Niacin", "Vitamin B6",
+      "Folate", "Vitamin B12", "Vitamin C",
+      "Calcium", "Magnesium", "Potassium", "Iron", "Zinc",
+      "Iodine", "Selenium", "Chromium", "Fluoride"
+    ];
+
+    const GROUP_LABELS = {
+      symptoms: "Symptoms",
+      diet: "Diet",
+      absorption: "Absorption or preparation",
+      medications: "Medications",
+      risk: "Risk factors or losses",
+      lifestyle: "Lifestyle or life stage",
+      ruleout: "Rule-out evidence"
+    };
+
+    let state = loadState();
+    let currentCase = null;
+    let saveTimer = null;
+
+    const el = id => document.getElementById(id);
+
+    document.addEventListener("DOMContentLoaded", init);
+
+    function init() {
+      populateDiagnosisOptions();
+      bindEvents();
+
+      if (state && state.version === APP_VERSION && CASES.some(c => c.id === state.caseId)) {
+        currentCase = CASES.find(c => c.id === state.caseId);
+        restoreActivity();
+      } else {
+        state = blankState();
+        showStart();
+      }
+    }
+
+    function blankState() {
+      return {
+        version: APP_VERSION,
+        studentName: "",
+        caseId: "",
+        caseCode: "",
+        transcript: [],
+        askedTopics: [],
+        diagnosisAttempts: 0,
+        diagnosisCorrect: false,
+        needsNewClue: false,
+        selectedDiagnosis: "",
+        analysis: {
+          supportingClues: "",
+          alternateNutrient: "",
+          likelyCause: "",
+          foodChanges: "",
+          absorptionStrategy: "",
+          bestQuestion: ""
+        },
+        report: ""
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : blankState();
+      } catch (error) {
+        return blankState();
+      }
+    }
+
+    function saveState(showIndicator = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showIndicator) flashSave();
+      } catch (error) {
+        // The activity still works if storage is unavailable.
+      }
+    }
+
+    function flashSave() {
+      clearTimeout(saveTimer);
+      el("saveStatus").classList.add("show");
+      saveTimer = setTimeout(() => el("saveStatus").classList.remove("show"), 1400);
+    }
+
+    function showStart() {
+      el("startScreen").classList.remove("hidden");
+      el("activity").classList.add("hidden");
+      el("studentName").value = state.studentName || "";
+    }
+
+    function startActivity() {
+      const name = el("studentName").value.trim();
+      if (name.length < 2) {
+        el("studentName").focus();
+        el("studentName").setCustomValidity("Please enter the name you use in Canvas.");
+        el("studentName").reportValidity();
+        return;
+      }
+      el("studentName").setCustomValidity("");
+
+      const caseIndex = secureRandomIndex(CASES.length);
+      currentCase = CASES[caseIndex];
+      state = blankState();
+      state.studentName = name;
+      state.caseId = currentCase.id;
+      state.caseCode = makeCaseCode();
+      saveState();
+      restoreActivity();
+    }
+
+    function restoreActivity() {
+      el("startScreen").classList.add("hidden");
+      el("activity").classList.remove("hidden");
+
+      el("patientName").textContent = currentCase.patient.name;
+      el("patientAge").textContent = `Age ${currentCase.patient.age}`;
+      el("caseCode").textContent = `Case ${state.caseCode}`;
+      el("openingStatement").textContent = `“${currentCase.opening}”`;
+
+      restoreAnalysisFields();
+      renderTranscript();
+      updateProgress();
+      updateDiagnosisArea();
+
+      if (state.diagnosisCorrect) {
+        el("analysisArea").classList.remove("hidden");
+      }
+
+      if (state.report) {
+        el("reportOutput").value = state.report;
+        el("reportArea").classList.remove("hidden");
+      }
+
+      requestAnimationFrame(() => el("caseArea").scrollIntoView({ block: "start" }));
+    }
+
+    function bindEvents() {
+      el("startButton").addEventListener("click", startActivity);
+      el("studentName").addEventListener("keydown", event => {
+        if (event.key === "Enter") startActivity();
+      });
+
+      el("questionForm").addEventListener("submit", askQuestion);
+      el("questionInput").addEventListener("input", event => {
+        el("questionCount").textContent = `${event.target.value.length}/260`;
+      });
+
+      el("diagnosisForm").addEventListener("submit", submitDiagnosis);
+      el("analysisForm").addEventListener("submit", generateReport);
+      el("copyReport").addEventListener("click", copyReport);
+      el("downloadReport").addEventListener("click", downloadReport);
+      el("printReport").addEventListener("click", () => window.print());
+      el("editAnalysis").addEventListener("click", () => {
+        el("analysisArea").classList.remove("hidden");
+        el("analysisArea").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      el("restartSameCase").addEventListener("click", restartSameCase);
+
+      document.querySelectorAll("[data-report-field]").forEach(field => {
+        field.addEventListener("input", () => {
+          state.analysis[field.dataset.reportField] = field.value;
+          saveState(false);
+        });
+      });
+    }
+
+    function populateDiagnosisOptions() {
+      const select = el("diagnosisSelect");
+      DIAGNOSES.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+    }
+
+    function askQuestion(event) {
+      event.preventDefault();
+      const input = el("questionInput");
+      const question = input.value.trim();
+      if (!question) return;
+
+      const match = matchQuestion(question);
+      const previouslyAsked = match.topic && state.askedTopics.includes(match.topic.id);
+
+      state.transcript.push({
+        role: "user",
+        text: question,
+        timestamp: new Date().toISOString()
+      });
+
+      let patientAnswer;
+      let qualityLabel;
+
+      if (match.topic) {
+        patientAnswer = match.topic.answer;
+        if (!previouslyAsked) {
+          state.askedTopics.push(match.topic.id);
+          if (state.needsNewClue) state.needsNewClue = false;
+        }
+        qualityLabel = previouslyAsked
+          ? "Repeated topic"
+          : match.topic.quality === "high"
+            ? "High-value question"
+            : "Useful question";
+      } else {
+        patientAnswer = "I’m not sure how that connects to what I have noticed. You could ask about my symptoms, usual foods, digestion or absorption, medications, health history, or lifestyle.";
+        qualityLabel = "Try a more focused question";
+      }
+
+      state.transcript.push({
+        role: "patient",
+        text: patientAnswer,
+        topicId: match.topic ? match.topic.id : null,
+        topicLabel: match.topic ? match.topic.label : null,
+        quality: qualityLabel,
+        repeated: previouslyAsked,
+        timestamp: new Date().toISOString()
+      });
+
+      input.value = "";
+      el("questionCount").textContent = "0/260";
+      saveState();
+      renderTranscript();
+      updateProgress();
+      updateDiagnosisArea();
+      input.focus();
+    }
+
+    function matchQuestion(question) {
+      const q = normalize(question);
+      let best = null;
+
+      currentCase.topics.forEach((topic, index) => {
+        let score = 0;
+        topic.terms.forEach(term => {
+          const normalizedTerm = normalize(term);
+          if (!normalizedTerm) return;
+          if (q.includes(normalizedTerm)) {
+            const words = normalizedTerm.split(" ").length;
+            score += words > 1 ? 5 + words : 2;
+          }
+        });
+
+        if (score > 0) {
+          const unaskedBonus = state.askedTopics.includes(topic.id) ? 0 : 0.35;
+          const specificity = topic.terms.reduce((max, term) => Math.max(max, normalize(term).split(" ").length), 1) * 0.03;
+          const total = score + unaskedBonus + specificity - index * 0.0001;
+          if (!best || total > best.score) best = { topic, score: total };
+        }
+      });
+
+      if (best) return best;
+
+      const broadMappings = [
+        { group: "symptoms", terms: ["symptom", "feel", "problem", "concern", "wrong", "changed"] },
+        { group: "diet", terms: ["eat", "food", "diet", "meal", "drink", "snack"] },
+        { group: "absorption", terms: ["digest", "absorb", "stomach", "intestine", "surgery"] },
+        { group: "medications", terms: ["medicine", "medication", "drug", "supplement"] },
+        { group: "lifestyle", terms: ["lifestyle", "exercise", "smoke", "alcohol", "sun"] }
+      ];
+
+      for (const mapping of broadMappings) {
+        if (mapping.terms.some(term => q.includes(term))) {
+          const candidate = currentCase.topics.find(topic => topic.group === mapping.group && !state.askedTopics.includes(topic.id))
+            || currentCase.topics.find(topic => topic.group === mapping.group);
+          if (candidate) return { topic: candidate, score: 1 };
+        }
+      }
+
+      return { topic: null, score: 0 };
+    }
+
+    function normalize(value) {
+      return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderTranscript() {
+      const transcript = el("transcript");
+      transcript.innerHTML = "";
+
+      if (!state.transcript.length) {
+        const intro = document.createElement("div");
+        intro.className = "message message-system";
+        intro.innerHTML = `<strong>Interview opened.</strong> Ask ${escapeHtml(currentCase.patient.name)} about symptoms, food intake, absorption, medications, losses, or lifestyle.`;
+        transcript.appendChild(intro);
+      }
+
+      state.transcript.forEach(item => {
+        const message = document.createElement("div");
+        message.className = `message message-${item.role}`;
+
+        const label = document.createElement("div");
+        label.className = "message-label";
+        label.textContent = item.role === "user" ? state.studentName : currentCase.patient.name;
+        message.appendChild(label);
+
+        const text = document.createElement("p");
+        text.textContent = item.text;
+        message.appendChild(text);
+
+        if (item.role === "patient" && item.quality) {
+          const quality = document.createElement("span");
+          quality.className = "quality";
+          quality.textContent = item.quality;
+          message.appendChild(quality);
+        }
+
+        transcript.appendChild(message);
+      });
+
+      transcript.scrollTop = transcript.scrollHeight;
+    }
+
+    function progressData() {
+      const asked = new Set(state.askedTopics);
+      const groups = new Set(
+        currentCase.topics
+          .filter(topic => asked.has(topic.id))
+          .map(topic => topic.group)
+      );
+
+      const hasSymptoms = groups.has("symptoms");
+      const hasCause = ["diet", "absorption", "medications", "risk", "lifestyle"].some(group => groups.has(group));
+
+      return {
+        topics: asked.size,
+        groups,
+        hasSymptoms,
+        hasCause,
+        questionsDone: asked.size >= 6,
+        categoriesDone: groups.size >= 3,
+        gateOpen: asked.size >= 6 && groups.size >= 3 && hasSymptoms && hasCause
+      };
+    }
+
+    function updateProgress() {
+      const progress = progressData();
+      setDone("reqQuestions", progress.questionsDone);
+      setDone("reqCategories", progress.categoriesDone);
+      setDone("reqSymptoms", progress.hasSymptoms);
+      setDone("reqCause", progress.hasCause);
+
+      const completed = [
+        progress.questionsDone,
+        progress.categoriesDone,
+        progress.hasSymptoms,
+        progress.hasCause
+      ].filter(Boolean).length;
+
+      el("progressMeter").style.width = `${completed * 25}%`;
+      el("progressSummary").textContent =
+        `${progress.topics} different topic${progress.topics === 1 ? "" : "s"} explored across ${progress.groups.size} categor${progress.groups.size === 1 ? "y" : "ies"}.`;
+    }
+
+    function setDone(id, done) {
+      const item = el(id);
+      const stepNumbers = {
+        reqQuestions: "1",
+        reqCategories: "2",
+        reqSymptoms: "3",
+        reqCause: "4"
+      };
+      item.classList.toggle("done", done);
+      item.querySelector(".progress-icon").textContent = done ? "✓" : stepNumbers[id];
+    }
+
+    function updateDiagnosisArea() {
+      const progress = progressData();
+      const select = el("diagnosisSelect");
+      const button = el("diagnosisButton");
+      const gate = el("diagnosisGateMessage");
+
+      if (state.diagnosisCorrect) {
+        gate.className = "alert alert-success";
+        gate.textContent = `Diagnosis confirmed: ${currentCase.nutrient} deficiency. Complete your written analysis below.`;
+        select.value = currentCase.nutrient;
+        select.disabled = true;
+        button.disabled = true;
+        button.textContent = "Diagnosis Confirmed";
+        return;
+      }
+
+      const available = progress.gateOpen && !state.needsNewClue;
+      select.disabled = !available;
+      button.disabled = !available;
+
+      if (!progress.gateOpen) {
+        gate.className = "alert alert-info";
+        gate.textContent = "Complete all four investigation requirements before diagnosing.";
+      } else if (state.needsNewClue) {
+        gate.className = "alert alert-info";
+        gate.textContent = "Ask about one new topic before trying another diagnosis.";
+      } else {
+        gate.className = "alert alert-success";
+        gate.textContent = "Your investigation is broad enough to make a diagnosis.";
+      }
+
+      if (state.selectedDiagnosis) select.value = state.selectedDiagnosis;
+    }
+
+    function submitDiagnosis(event) {
+      event.preventDefault();
+      const selected = el("diagnosisSelect").value;
+      if (!selected) return;
+
+      state.selectedDiagnosis = selected;
+      state.diagnosisAttempts += 1;
+
+      if (selected === currentCase.nutrient) {
+        state.diagnosisCorrect = true;
+        state.needsNewClue = false;
+        el("diagnosisFeedback").innerHTML =
+          `<div class="alert alert-success"><strong>Case solved.</strong> Your interview evidence supports ${escapeHtml(currentCase.nutrient)} deficiency.</div>`;
+        el("analysisArea").classList.remove("hidden");
+        restoreAnalysisFields();
+        saveState();
+        updateDiagnosisArea();
+        el("analysisArea").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        state.needsNewClue = true;
+        el("diagnosisFeedback").innerHTML =
+          `<div class="alert alert-error"><strong>Not yet.</strong> The evidence you have uncovered does not best support ${escapeHtml(selected)} deficiency. Ask about one new topic, then reconsider the full pattern.</div>`;
+        saveState();
+        updateDiagnosisArea();
+        el("questionInput").focus();
+      }
+    }
+
+    function restoreAnalysisFields() {
+      Object.entries(state.analysis || {}).forEach(([key, value]) => {
+        const field = document.querySelector(`[data-report-field="${key}"]`);
+        if (field) field.value = value || "";
+      });
+    }
+
+    function generateReport(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      document.querySelectorAll("[data-report-field]").forEach(field => {
+        state.analysis[field.dataset.reportField] = field.value.trim();
+      });
+
+      state.report = buildReport();
+      el("reportOutput").value = state.report;
+      el("reportArea").classList.remove("hidden");
+      el("analysisFeedback").innerHTML =
+        `<div class="alert alert-success">Your report is ready. Review it, then copy it into Canvas.</div>`;
+      saveState();
+      el("reportArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function buildReport() {
+      const lines = [];
+      lines.push("DEFICIENCY DETECTIVE CASE REPORT");
+      lines.push("================================");
+      lines.push(`Student: ${state.studentName}`);
+      lines.push(`Case code: ${state.caseCode}`);
+      lines.push(`Patient: ${currentCase.patient.name}, age ${currentCase.patient.age}`);
+      lines.push(`Diagnosis: ${currentCase.nutrient} deficiency`);
+      lines.push("");
+      lines.push("PATIENT INTERVIEW");
+      lines.push("-----------------");
+
+      const exchanges = [];
+      for (let i = 0; i < state.transcript.length; i += 2) {
+        const q = state.transcript[i];
+        const a = state.transcript[i + 1];
+        if (q && a) {
+          exchanges.push(`Q: ${q.text}\nA: ${a.text}`);
+        }
+      }
+      lines.push(exchanges.join("\n\n"));
+      lines.push("");
+      lines.push("ANALYSIS");
+      lines.push("--------");
+      lines.push(`1. Three clues that support my diagnosis:\n${state.analysis.supportingClues}`);
+      lines.push("");
+      lines.push(`2. Another nutrient I considered and how I ruled it out:\n${state.analysis.alternateNutrient}`);
+      lines.push("");
+      lines.push(`3. Likely cause of the deficiency:\n${state.analysis.likelyCause}`);
+      lines.push("");
+      lines.push(`4. Two specific food changes:\n${state.analysis.foodChanges}`);
+      lines.push("");
+      lines.push(`5. Absorption, preparation, or food-pairing strategy:\n${state.analysis.absorptionStrategy}`);
+      lines.push("");
+      lines.push(`6. My most useful question and why it mattered:\n${state.analysis.bestQuestion}`);
+      lines.push("");
+      lines.push("Course evidence used: HUN1201 Module 6 (The Vitamins) and Module 7 (Water and the Minerals).");
+      return lines.join("\n");
+    }
+
+    async function copyReport() {
+      const output = el("reportOutput");
+      const feedback = el("copyFeedback");
+
+      try {
+        await navigator.clipboard.writeText(output.value);
+        feedback.innerHTML = `<div class="alert alert-success">Report copied. Paste it into the Canvas Discussion.</div>`;
+      } catch (error) {
+        output.focus();
+        output.select();
+        const copied = document.execCommand("copy");
+        feedback.innerHTML = copied
+          ? `<div class="alert alert-success">Report copied. Paste it into the Canvas Discussion.</div>`
+          : `<div class="alert alert-info">Your browser blocked automatic copying. The report is selected; use Ctrl+C or Command+C.</div>`;
+      }
+    }
+
+    function downloadReport() {
+      const blob = new Blob([el("reportOutput").value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `Deficiency-Detective-${state.caseCode}.txt`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function restartSameCase() {
+      const confirmed = window.confirm("Restart this same patient case? Your questions, diagnosis, and written analysis will be cleared.");
+      if (!confirmed) return;
+
+      const preserved = {
+        version: APP_VERSION,
+        studentName: state.studentName,
+        caseId: state.caseId,
+        caseCode: state.caseCode
+      };
+
+      state = { ...blankState(), ...preserved };
+      saveState();
+      location.reload();
+    }
+
+    function secureRandomIndex(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const array = new Uint32Array(1);
+        window.crypto.getRandomValues(array);
+        return array[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function makeCaseCode() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "DD-";
+      for (let i = 0; i < 5; i++) {
+        code += alphabet[secureRandomIndex(alphabet.length)];
+      }
+      return code;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+  </script>
+</body>
+</html>

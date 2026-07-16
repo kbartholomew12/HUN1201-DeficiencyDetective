@@ -1,0 +1,19 @@
+<!-- Replace YOUR-USERNAME and YOUR-REPOSITORY before using in Canvas. -->
+<div style="max-width: 1200px; margin: 0 auto;">
+  <iframe
+    src="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/"
+    title="Deficiency Detective vitamin and mineral case interview"
+    width="100%"
+    height="1700"
+    loading="lazy"
+    allow="clipboard-write"
+    style="width: 100%; min-height: 1700px; border: 1px solid #c9cecb; border-radius: 16px; background: #ffffff;">
+  </iframe>
+
+  <p style="margin-top: 12px; font-size: 0.95rem;">
+    If the activity does not load inside Canvas,
+    <a href="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/" target="_blank" rel="noopener">
+      open Deficiency Detective in a new tab
+    </a>.
+  </p>
+</div>
